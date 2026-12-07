@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  # Manual trigger (used when tagging outside the web UI, or to re-run).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish (e.g. v1.0.0)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -87,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
+          $tag = "${{ inputs.tag || github.ref_name }}"
           $notes = @"
           ## WoW Private Server Hub $tag
 
