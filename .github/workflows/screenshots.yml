@@ -1,0 +1,51 @@
+name: Update screenshots
+
+# Captures real screenshots from a real build on a Windows runner and commits
+# them to docs/screenshots/ so the README always shows genuine UI (with live
+# statistics), never mock-ups. Runs on demand and after merges to main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Capture screenshots
+        run: npm run screenshots
+
+      - name: Commit updated screenshots
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if (git diff --cached --quiet) {
+            Write-Host "Screenshots unchanged — nothing to commit."
+            exit 0
+          }
+          git commit -m "chore: update screenshots [skip ci]"
+          git push
