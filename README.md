@@ -22,7 +22,7 @@
 <p align="center">
   <a href="#download"><b>⬇ Download for Windows</b></a>
   &nbsp;·&nbsp;
-  <a href="https://dlinacre.github.io/firestorm-wow/">Website</a>
+  <a href="web/">Website source</a>
   &nbsp;·&nbsp;
   <a href="#screenshots">Screenshots</a>
   &nbsp;·&nbsp;
