@@ -1,0 +1,341 @@
+---
+/**
+ * Shared layout: dark-fantasy design system used across every page.
+ */
+export interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/features", label: "Features" },
+  { href: "/servers", label: "Servers" },
+  { href: "/docs", label: "Documentation" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/download", label: "Download" },
+];
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const RELEASE_EXE =
+  "https://github.com/DLinacre/firestorm-wow/releases/latest/download/WoW-Private-Server-Hub-Setup.exe";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · RealmDeck</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} · RealmDeck`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/social-preview-1280x640.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <style is:global>
+      :root {
+        --bg: #0b0e14;
+        --bg-2: #121722;
+        --panel: #151a24;
+        --border: #262c38;
+        --text: #e7e9ee;
+        --muted: #9aa3b2;
+        --faint: #6b7280;
+        --gold: #d8a94b;
+        --gold-bright: #f4d58a;
+        --teal: #57c7d8;
+        --red: #e06c75;
+        --green: #7ec97e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--gold-bright);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Cinzel", "Palatino Linotype", Georgia, serif;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        color: #f3ead7;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        margin: 0 0 0.6rem;
+      }
+      h2 {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        margin: 2.4rem 0 1rem;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 1.4rem 0 0.5rem;
+      }
+      p {
+        color: var(--muted);
+        max-width: 72ch;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(11, 14, 20, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 700;
+        color: #f3ead7;
+        font-size: 1.05rem;
+      }
+      .brand img {
+        width: 30px;
+        height: 30px;
+      }
+      .nav .links {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-left: auto;
+      }
+      .nav .links a {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .nav .links a.active,
+      .nav .links a:hover {
+        color: var(--gold-bright);
+        text-decoration: none;
+      }
+      .btn {
+        display: inline-block;
+        background: linear-gradient(180deg, #e8c06a, #c9973b);
+        color: #17130a;
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 9px;
+        border: none;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+        text-decoration: none;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--gold-bright);
+        border: 1px solid var(--gold);
+      }
+      .hero {
+        position: relative;
+        border-bottom: 1px solid var(--border);
+        background:
+          linear-gradient(90deg, rgba(11, 14, 20, 0.94) 30%, rgba(11, 14, 20, 0.45)),
+          url("/hero-banner.png") center / cover no-repeat;
+        padding: 90px 0 70px;
+      }
+      .hero .sub {
+        font-size: 1.15rem;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+      .hero .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        margin: 24px 0;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .card h3 {
+        margin-top: 0;
+      }
+      .card p {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+      .chip {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        margin-right: 6px;
+      }
+      .chip.green {
+        color: var(--green);
+        border-color: #2f4a2f;
+      }
+      .chip.red {
+        color: var(--red);
+        border-color: #4a2f2f;
+      }
+      .chip.gold {
+        color: var(--gold-bright);
+        border-color: #4a3f24;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+        margin: 18px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--gold-bright);
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      td {
+        color: var(--muted);
+      }
+      td strong {
+        color: var(--text);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+        font-size: 0.88em;
+      }
+      pre {
+        background: #0e1219;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        color: #cdd6e4;
+      }
+      .note {
+        border-left: 3px solid var(--gold);
+        background: rgba(216, 169, 75, 0.07);
+        padding: 12px 16px;
+        border-radius: 0 10px 10px 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer.site {
+        border-top: 1px solid var(--border);
+        margin-top: 60px;
+        padding: 34px 0 50px;
+        color: var(--faint);
+        font-size: 0.88rem;
+      }
+      footer.site .links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      footer.site a {
+        color: var(--muted);
+      }
+      .shot {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: block;
+      }
+      ul.tight {
+        color: var(--muted);
+        padding-left: 20px;
+      }
+      ul.tight li {
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="/">
+          <img src="/logo.svg" alt="" width="30" height="30" />
+          RealmDeck
+        </a>
+        <nav class="links" aria-label="Site">
+          {
+            nav.map((n) => (
+              <a href={n.href} class={path === (n.href.replace(/\.html$/, "").replace(/\/$/, "") || "/") ? "active" : ""}>
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="btn" href={RELEASE_EXE}>Download</a>
+      </div>
+    </header>
+    <slot />
+    <footer class="site">
+      <div class="wrap">
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="/features">Features</a>
+          <a href="/servers">Servers</a>
+          <a href="/docs">Docs</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <a href="https://github.com/DLinacre/firestorm-wow">GitHub</a>
+          <a href="https://github.com/DLinacre/firestorm-wow/releases">Releases</a>
+        </div>
+        <p>
+          RealmDeck is free, open-source (MIT) software. It is an unofficial community tool and is
+          not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard
+          Entertainment, Inc. <strong>Game files are never distributed with RealmDeck.</strong>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

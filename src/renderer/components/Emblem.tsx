@@ -109,13 +109,7 @@ export function Emblem({ name, accent, size = 54, className }: EmblemProps) {
 /** The application's own brand mark (a stylised portal/rune). */
 export function BrandMark({ size = 38 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
-      role="img"
-      aria-label="WoW Private Server Hub"
-    >
+    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="RealmDeck">
       <defs>
         <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#f0d191" />

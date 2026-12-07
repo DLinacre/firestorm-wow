@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RealmDeck">
+  <defs>
+    <radialGradient id="rd-bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1b2433"/>
+      <stop offset="60%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </radialGradient>
+    <linearGradient id="rd-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d4656"/>
+      <stop offset="50%" stop-color="#2a3140"/>
+      <stop offset="100%" stop-color="#1c2230"/>
+    </linearGradient>
+    <linearGradient id="rd-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4d58a"/>
+      <stop offset="45%" stop-color="#d8a94b"/>
+      <stop offset="100%" stop-color="#9c7426"/>
+    </linearGradient>
+    <radialGradient id="rd-ember" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd98a"/>
+      <stop offset="55%" stop-color="#e8a13c"/>
+      <stop offset="100%" stop-color="#b4651a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#rd-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#rd-gold)" stroke-width="6"/>
+
+  <!-- fanned deck (three angular cards behind the shield) -->
+  <g stroke="url(#rd-gold)" stroke-width="7" stroke-linejoin="round">
+    <path d="M148 356 L96 268 L168 196 L232 252 Z" fill="url(#rd-steel)" transform="rotate(-8 164 276)"/>
+    <path d="M364 356 L416 268 L344 196 L280 252 Z" fill="url(#rd-steel)" transform="rotate(8 348 276)"/>
+    <path d="M256 108 L332 168 L332 300 L256 372 L180 300 L180 168 Z" fill="url(#rd-steel)"/>
+  </g>
+
+  <!-- shield face -->
+  <path d="M256 132 L310 176 L310 288 L256 344 L202 288 L202 176 Z"
+        fill="none" stroke="url(#rd-gold)" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- ember core -->
+  <circle cx="256" cy="240" r="44" fill="url(#rd-ember)"/>
+  <path d="M256 206 L272 234 L256 262 L240 234 Z" fill="#ffe9b8"/>
+
+  <!-- base plinth -->
+  <path d="M172 396 L340 396 L322 430 L190 430 Z" fill="url(#rd-steel)" stroke="url(#rd-gold)" stroke-width="6" stroke-linejoin="round"/>
+</svg>

@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Search, Gamepad2, Star, Clock, HardDrive } from "lucide-react";
 import { useStore } from "../lib/store";
 import { ServerCard } from "../components/ServerCard";
 import { aggregateStatus, networkOnline } from "../lib/serverView";
@@ -43,6 +44,8 @@ export function Dashboard() {
     compare,
     settings,
     toast,
+    installs,
+    serverById,
   } = useStore();
 
   const [query, setQuery] = useState("");
@@ -53,6 +56,31 @@ export function Dashboard() {
   const [blizzlikeOnly, setBlizzlikeOnly] = useState(false);
   const [installOnly, setInstallOnly] = useState(false);
   const [onlineOnly, setOnlineOnly] = useState(false);
+  const [favouritesOnly, setFavouritesOnly] = useState(false);
+  const [playableOnly, setPlayableOnly] = useState(false);
+  const [localClients, setLocalClients] = useState<Set<string>>(new Set());
+
+  // Which client versions exist on this PC (Shared Game Library).
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void bridge.listClients().then((res) => {
+        if (res.ok && res.value) {
+          setLocalClients(new Set(res.value.map((c) => c.client).filter((c): c is string => !!c)));
+        }
+      });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const favouriteIds = useMemo(() => new Set(settings?.favouriteServerIds ?? []), [settings]);
+  const recentInstalls = useMemo(
+    () =>
+      [...installs]
+        .filter((i) => i.lastPlayedAt !== null)
+        .sort((a, b) => (b.lastPlayedAt ?? 0) - (a.lastPlayedAt ?? 0))
+        .slice(0, 3),
+    [installs],
+  );
 
   const servers = useMemo(() => catalogue?.servers ?? [], [catalogue]);
   const closed = useMemo(() => catalogue?.closedServers ?? [], [catalogue]);
@@ -98,6 +126,13 @@ export function Dashboard() {
         return false;
       if (installOnly && s.installSupport === "manual") return false;
       if (onlineOnly && aggregateStatus(s, stats[s.id]) !== "online") return false;
+      if (favouritesOnly && !favouriteIds.has(s.id)) return false;
+      if (
+        playableOnly &&
+        !s.expansions.some((e) => localClients.has(e.client)) &&
+        !s.realms.some((r) => localClients.has(r.client))
+      )
+        return false;
       return true;
     });
 
@@ -142,6 +177,10 @@ export function Dashboard() {
     blizzlikeOnly,
     installOnly,
     onlineOnly,
+    favouritesOnly,
+    favouriteIds,
+    playableOnly,
+    localClients,
   ]);
 
   const showClosed = settings?.showClosedServers ?? true;
@@ -169,6 +208,60 @@ export function Dashboard() {
       </header>
 
       <div className="content">
+        <section className="panel dashboard-hero" aria-label="RealmDeck overview">
+          <div className="row" style={{ gap: 18, flexWrap: "wrap" }}>
+            <div className="grow">
+              <div className="row" style={{ gap: 8 }}>
+                <strong style={{ fontSize: 18 }}>Welcome to RealmDeck</strong>
+                <span className="chip gold">Your World of Warcraft Realm Manager</span>
+              </div>
+              <p className="small muted mt-1" style={{ maxWidth: 640 }}>
+                Discover, install, manage and switch between World of Warcraft private servers from
+                one application — game files stay on your PC, always under your control.
+              </p>
+            </div>
+            <div className="row" style={{ gap: 8 }}>
+              <button className="btn btn-primary btn-sm" onClick={() => navigate("discover")}>
+                <Search size={14} /> Scan my PC
+              </button>
+              <button className="btn btn-sm" onClick={() => navigate("wizard", {})}>
+                <Gamepad2 size={14} /> Quick install
+              </button>
+            </div>
+          </div>
+          <div className="row mt-2" style={{ gap: 8, flexWrap: "wrap" }}>
+            <span className="chip muted">
+              <Gamepad2 size={12} /> {installs.length} installed
+            </span>
+            <span className="chip muted">
+              <Star size={12} /> {favouriteIds.size} favourite{favouriteIds.size === 1 ? "" : "s"}
+            </span>
+            <button className="chip blue" onClick={() => navigate("storage")}>
+              <HardDrive size={12} /> Storage overview
+            </button>
+            <button className="chip blue" onClick={() => navigate("clients")}>
+              Shared clients
+            </button>
+          </div>
+          {recentInstalls.length > 0 && (
+            <div className="row mt-2" style={{ gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <span className="small faint">
+                <Clock size={12} /> Recently played:
+              </span>
+              {recentInstalls.map((i) => (
+                <button
+                  key={i.id}
+                  className="filter-toggle"
+                  onClick={() => navigate("library")}
+                  title={i.path}
+                >
+                  {serverById(i.serverId)?.name ?? i.client}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+
         {statsError && !anyLive && (
           <div className="banner warn mb-2">
             <span aria-hidden="true">⚠</span>
@@ -262,6 +355,24 @@ export function Dashboard() {
           >
             Online now only
           </button>
+          <button
+            className={`filter-toggle ${favouritesOnly ? "on" : ""}`}
+            onClick={() => setFavouritesOnly(!favouritesOnly)}
+            aria-pressed={favouritesOnly}
+          >
+            Favourites only
+          </button>
+          {localClients.size > 0 && (
+            <button
+              className={`filter-toggle ${playableOnly ? "on" : ""}`}
+              onClick={() => setPlayableOnly(!playableOnly)}
+              aria-pressed={playableOnly}
+              title="Servers whose required client already exists on this PC"
+            >
+              Playable with my files ({localClients.size} client{localClients.size === 1 ? "" : "s"}
+              )
+            </button>
+          )}
         </div>
 
         {filtered.length === 0 ? (

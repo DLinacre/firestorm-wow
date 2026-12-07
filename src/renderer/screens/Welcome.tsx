@@ -15,10 +15,13 @@ export function Welcome() {
     <div className="welcome">
       <div className="welcome-box card" style={{ padding: "44px 40px" }}>
         <BrandMark size={72} />
-        <h1>WoW Private Server Hub</h1>
+        <h1>RealmDeck</h1>
+        <p className="tagline" style={{ color: "var(--gold, #d8a94b)", marginTop: -6 }}>
+          Your World of Warcraft Realm Manager
+        </p>
         <p>
-          One place to discover active private servers, install them cleanly, and keep several games
-          running side by side — with live population figures you can actually trust.
+          Discover, install, manage and switch between World of Warcraft private servers from one
+          beautifully designed application — with live population figures you can actually trust.
         </p>
 
         {step === 0 && (

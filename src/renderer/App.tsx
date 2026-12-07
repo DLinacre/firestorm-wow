@@ -1,4 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, type ComponentType, type SVGProps } from "react";
+import {
+  LayoutDashboard,
+  Gamepad2,
+  Layers,
+  Search,
+  HardDrive,
+  Download,
+  Wrench,
+  Scale,
+  Settings as SettingsIcon,
+  HelpCircle,
+} from "lucide-react";
 import { StoreProvider, useStore, type Screen } from "./lib/store";
 import { BrandMark } from "./components/Emblem";
 import { Dashboard } from "./screens/Dashboard";
@@ -9,13 +21,58 @@ import { Wizard } from "./screens/Wizard";
 import { Settings } from "./screens/Settings";
 import { Troubleshooting } from "./screens/Troubleshooting";
 import { Welcome } from "./screens/Welcome";
+import { Discover } from "./screens/Discover";
+import { Clients } from "./screens/Clients";
+import { Storage } from "./screens/Storage";
+import { Downloads } from "./screens/Downloads";
+import { Maintenance } from "./screens/Maintenance";
 
-const NAV: { screen: Screen; label: string; icon: string }[] = [
-  { screen: "dashboard", label: "Servers", icon: "❖" },
-  { screen: "library", label: "Installed games", icon: "▣" },
-  { screen: "compare", label: "Compare", icon: "⇄" },
-  { screen: "settings", label: "Settings", icon: "⚙" },
-  { screen: "troubleshooting", label: "Help", icon: "⚑" },
+type IconType = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
+
+interface NavItem {
+  screen: Screen;
+  label: string;
+  icon: IconType;
+}
+
+interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+/** Grouped navigation — related areas together, never overcrowded. */
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: "Play",
+    items: [{ screen: "dashboard", label: "Dashboard", icon: LayoutDashboard }],
+  },
+  {
+    title: "Games",
+    items: [
+      { screen: "library", label: "Installed games", icon: Gamepad2 },
+      { screen: "clients", label: "Shared library", icon: Layers },
+      { screen: "discover", label: "Scan my PC", icon: Search },
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      { screen: "storage", label: "Storage", icon: HardDrive },
+      { screen: "downloads", label: "Downloads", icon: Download },
+      { screen: "maintenance", label: "Maintenance", icon: Wrench },
+    ],
+  },
+  {
+    title: "Discover",
+    items: [{ screen: "compare", label: "Compare servers", icon: Scale }],
+  },
+  {
+    title: "Help",
+    items: [
+      { screen: "settings", label: "Settings", icon: SettingsIcon },
+      { screen: "troubleshooting", label: "Help", icon: HelpCircle },
+    ],
+  },
 ];
 
 function Sidebar() {
@@ -29,37 +86,45 @@ function Sidebar() {
       <div className="brand">
         <BrandMark />
         <div className="brand-text">
-          <div className="brand-title">
-            WoW Private
-            <br />
-            Server Hub
-          </div>
-          <div className="brand-sub">by Emberforge</div>
+          <div className="brand-title">RealmDeck</div>
+          <div className="brand-sub">Your WoW Realm Manager</div>
         </div>
       </div>
-      {NAV.map((item) => {
-        const badge = badges[item.screen];
-        return (
-          <button
-            key={item.screen}
-            className={`nav-btn ${screen === item.screen ? "active" : ""}`}
-            onClick={() => navigate(item.screen)}
-            aria-current={screen === item.screen ? "page" : undefined}
-          >
-            <span className="icon" aria-hidden="true">
-              {item.icon}
-            </span>
-            <span className="nav-label">{item.label}</span>
-            {badge !== undefined && badge > 0 && (
-              <span className="chip gold" style={{ marginLeft: "auto" }}>
-                {badge}
-              </span>
-            )}
-          </button>
-        );
-      })}
+      <nav aria-label="Main">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title} className="nav-group">
+            <div className="nav-group-title">{group.title}</div>
+            {group.items.map((item) => {
+              const badge = badges[item.screen];
+              const Icon = item.icon;
+              const active =
+                screen === item.screen ||
+                (item.screen === "dashboard" && screen === "server") ||
+                (item.screen === "library" && screen === "wizard");
+              return (
+                <button
+                  key={`${item.screen}-${item.label}`}
+                  className={`nav-btn ${active ? "active" : ""}`}
+                  onClick={() => navigate(item.screen)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <span className="icon" aria-hidden="true">
+                    <Icon size={16} />
+                  </span>
+                  <span className="nav-label">{item.label}</span>
+                  {badge !== undefined && badge > 0 && (
+                    <span className="chip gold" style={{ marginLeft: "auto" }}>
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
       <div className="sidebar-footer">
-        <span>Emberforge edition</span>
+        <span>RealmDeck</span>
         <span>Unofficial community tool · not affiliated with Blizzard</span>
       </div>
     </aside>
@@ -84,7 +149,7 @@ function LoadingScreen() {
     <div className="welcome">
       <div className="welcome-box">
         <BrandMark size={64} />
-        <h1 style={{ fontSize: 24 }}>Lighting the beacons…</h1>
+        <h1 style={{ fontSize: 24 }}>Summoning the realm list…</h1>
         <div className="skeleton" style={{ height: 14, marginTop: 20 }} />
         <div
           className="skeleton"
@@ -134,6 +199,11 @@ function AppInner() {
         "wizard",
         "settings",
         "troubleshooting",
+        "discover",
+        "clients",
+        "storage",
+        "downloads",
+        "maintenance",
       ];
       if (!valid.includes(target)) return Promise.resolve(false);
       return new Promise<boolean>((resolve) => {
@@ -173,6 +243,11 @@ function AppInner() {
         {screen === "wizard" && <Wizard />}
         {screen === "settings" && <Settings />}
         {screen === "troubleshooting" && <Troubleshooting />}
+        {screen === "discover" && <Discover />}
+        {screen === "clients" && <Clients />}
+        {screen === "storage" && <Storage />}
+        {screen === "downloads" && <Downloads />}
+        {screen === "maintenance" && <Maintenance />}
       </div>
       <Toasts />
     </div>

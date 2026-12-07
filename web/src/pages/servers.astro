@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+interface Realm {
+  id: string;
+  name: string;
+  client: string;
+  released: boolean;
+}
+interface Server {
+  id: string;
+  name: string;
+  tagline: string;
+  website: string;
+  description: string;
+  expansions: { name: string; client: string }[];
+  installSupport: string;
+  blizzlike: { classification: string; xpRate: string };
+  verifiedOn: string;
+  status: string;
+  realms: Realm[];
+}
+interface Closed {
+  id: string;
+  name: string;
+  closedOn: string;
+  closureNote: string;
+}
+
+const raw = readFileSync(join(process.cwd(), "..", "catalogue", "servers.json"), "utf8");
+const cat = JSON.parse(raw) as { servers: Server[]; closedServers: Closed[] };
+
+const SUPPORT: Record<string, string> = {
+  automated: "Automated (in-app)",
+  guided: "Guided",
+  launcher: "Official launcher",
+  manual: "Manual instructions",
+};
+
+const active = cat.servers;
+const closed = cat.closedServers;
+---
+<Base
+  title="Supported servers"
+  description="The private servers RealmDeck knows about — expansions, realms, install support and verification dates, with closed projects clearly marked."
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Supported servers</h1>
+    <p>
+      Every entry is researched from the project's own pages and carries a verification date.
+      Population figures are fetched live in the app from official sources — with source and
+      timestamp — and are never estimated.
+    </p>
+
+    <p>
+      <span class="chip green">{active.length} active</span>
+      <span class="chip red">{closed.length} closed</span>
+      <span class="chip">last catalogue check: {active[0]?.verifiedOn ?? "—"}</span>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Server</th>
+          <th>Expansions</th>
+          <th>Realms</th>
+          <th>Install support</th>
+          <th>XP rates</th>
+          <th>Verified</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          active.map((s) => (
+            <tr>
+              <td>
+                <strong>
+                  <a href={s.website} rel="noopener noreferrer">{s.name}</a>
+                </strong>
+                <br />
+                <span style="font-size:0.85em;">{s.tagline}</span>
+              </td>
+              <td>{s.expansions.map((e) => e.name).join(", ")}</td>
+              <td>
+                {s.realms
+                  .filter((r) => r.released)
+                  .map((r) => `${r.name} (${r.client})`)
+                  .join(", ") || "—"}
+              </td>
+              <td>{SUPPORT[s.installSupport] ?? s.installSupport}</td>
+              <td>{s.blizzlike.xpRate}</td>
+              <td>{s.verifiedOn}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <h2>Closed projects — do not install</h2>
+    <p>These projects have shut down. They are listed for reference only.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Closed</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          closed.map((c) => (
+            <tr>
+              <td>
+                <strong>{c.name}</strong>
+              </td>
+              <td>{c.closedOn}</td>
+              <td>{c.closureNote}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <div class="note">
+      Looking for something else? The catalogue ships as JSON inside the app and updates
+      independently of app releases — validated as data, never executed as code.
+    </div>
+
+    <p style="margin-top: 28px;">
+      <a class="btn" href="https://github.com/DLinacre/firestorm-wow/releases/latest/download/WoW-Private-Server-Hub-Setup.exe"
+        >⬇ Download RealmDeck</a
+      >
+    </p>
+  </section>
+</Base>

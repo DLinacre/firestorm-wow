@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to RealmDeck.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: The workflow that is hard today, and for whom.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like RealmDeck to do?
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints (please confirm)
+      options:
+        - label: This request does not require distributing game files, paid services, or telemetry.
+          required: true
+        - label: I understand fake/estimated data can never be shown as fact.
+          required: true

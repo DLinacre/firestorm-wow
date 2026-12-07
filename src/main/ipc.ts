@@ -14,6 +14,15 @@ import { extractZipSafe } from "../shared/fsx/zip";
 import { detectClient } from "../shared/gameconfig/detect";
 import { defaultLibraryRoot, isSafeInstallPath } from "../shared/gameconfig/paths";
 import { isSafeHttpsUrl } from "../shared/util/urls";
+import { listDrives } from "../shared/storage/drives";
+import { planSpace } from "../shared/storage/space";
+import { buildCleanupPlan } from "../shared/storage/cleanup";
+import type { CleanupCandidate } from "../shared/storage/cleanup";
+import { ScanService } from "./scanner";
+import { ClientStore } from "./clientStore";
+import { runMaintenance } from "./maintenance";
+import { buildDetectionReport } from "../shared/scan/report";
+import type { ScanProgressEvent } from "../shared/types";
 import type {
   BridgeResult,
   Catalogue,
@@ -33,6 +42,9 @@ export interface IpcDeps {
   appVersion: string;
   platform: string;
   emitProgress: (p: DownloadProgress) => void;
+  clients: ClientStore;
+  scanner: ScanService;
+  emitScanProgress: (e: ScanProgressEvent) => void;
 }
 
 interface Job {
@@ -439,6 +451,19 @@ export function registerIpc(deps: IpcDeps): void {
         clean.showClosedServers = patch.showClosedServers;
       if (typeof patch.lastOpenedScreen === "string")
         clean.lastOpenedScreen = patch.lastOpenedScreen;
+      if (typeof patch.startupScan === "boolean") clean.startupScan = patch.startupScan;
+      if (
+        patch.notifyLevel === "all" ||
+        patch.notifyLevel === "errors" ||
+        patch.notifyLevel === "off"
+      )
+        clean.notifyLevel = patch.notifyLevel;
+      if (typeof patch.archiveRetentionDays === "number" && patch.archiveRetentionDays >= 0)
+        clean.archiveRetentionDays = Math.round(patch.archiveRetentionDays);
+      if (Array.isArray(patch.favouriteServerIds))
+        clean.favouriteServerIds = patch.favouriteServerIds
+          .filter((x): x is string => typeof x === "string")
+          .slice(0, 100);
       return ok(await deps.settings.patch(clean));
     } catch (e) {
       return fail(e, "io");
@@ -456,6 +481,319 @@ export function registerIpc(deps: IpcDeps): void {
   ipcMain.handle("hub:getAppInfo", async () => {
     return ok({ version: deps.appVersion, platform: deps.platform, dataDir: deps.dataDir });
   });
+
+  /* ---------------------------------------------------------------- */
+  /* RealmDeck v2: discovery, shared clients, storage, maintenance     */
+  /* ---------------------------------------------------------------- */
+
+  ipcMain.handle("hub:listDrives", async () => {
+    try {
+      return ok(await listDrives());
+    } catch (e) {
+      return fail(e, "io");
+    }
+  });
+
+  ipcMain.handle("hub:startScan", async (_e, req: { roots?: string[]; mode?: string }) => {
+    try {
+      const mode = req?.mode === "deep" ? "deep" : "quick";
+      const roots = Array.isArray(req?.roots)
+        ? req.roots.filter((r): r is string => typeof r === "string").slice(0, 32)
+        : [];
+      const scanId = await deps.scanner.start({ mode, roots });
+      return ok({ scanId });
+    } catch (e) {
+      return fail(e, "invalid");
+    }
+  });
+
+  ipcMain.handle("hub:cancelScan", async (_e, scanId: unknown) => {
+    if (typeof scanId !== "string") return fail(new Error("Invalid scan id."));
+    deps.scanner.cancel(scanId);
+    return ok(null);
+  });
+
+  ipcMain.handle("hub:detectReport", async (_e, folder: unknown, requiredClient?: unknown) => {
+    try {
+      if (typeof folder !== "string" || folder.length < 2) throw new Error("Invalid folder.");
+      if (!isSafeInstallPath(folder)) throw new Error("The selected path is not safe to use.");
+      const cat = await getCatalogue();
+      const report = await buildDetectionReport(folder, {
+        servers: cat.servers,
+        requiredClient: typeof requiredClient === "string" ? requiredClient : undefined,
+      });
+      return ok(report);
+    } catch (e) {
+      return fail(e, "invalid");
+    }
+  });
+
+  ipcMain.handle("hub:registerClient", async (_e, folder: unknown) => {
+    try {
+      if (typeof folder !== "string") throw new Error("Invalid folder.");
+      if (!isSafeInstallPath(folder)) throw new Error("The selected path is not safe to use.");
+      const cat = await getCatalogue();
+      const report = await buildDetectionReport(folder, { servers: cat.servers });
+      const record = await deps.clients.register(report);
+      deps.logs.info(`Shared client registered: ${record.path} (${record.client ?? "unknown"})`);
+      return ok(record);
+    } catch (e) {
+      return fail(e, "invalid");
+    }
+  });
+
+  ipcMain.handle("hub:listClients", async () => {
+    try {
+      return ok(await deps.clients.list());
+    } catch (e) {
+      return fail(e, "io");
+    }
+  });
+
+  ipcMain.handle("hub:ignoreClient", async (_e, id: unknown, ignored: unknown) => {
+    try {
+      if (typeof id !== "string") throw new Error("Invalid client id.");
+      await deps.clients.setIgnored(id, !!ignored);
+      return ok(null);
+    } catch (e) {
+      return fail(e, "not-found");
+    }
+  });
+
+  ipcMain.handle("hub:removeClient", async (_e, id: unknown) => {
+    try {
+      if (typeof id !== "string") throw new Error("Invalid client id.");
+      // Record-only removal: game files are never touched here.
+      await deps.clients.remove(id);
+      return ok(null);
+    } catch (e) {
+      return fail(e, "not-found");
+    }
+  });
+
+  ipcMain.handle(
+    "hub:planSpace",
+    async (
+      _e,
+      req: {
+        downloadBytes?: number | null;
+        extractedBytes?: number | null;
+        destPath?: string;
+        copyBytes?: number;
+      },
+    ) => {
+      try {
+        if (typeof req?.destPath !== "string") throw new Error("Destination is required.");
+        const drives = await listDrives();
+        const destDrive =
+          drives.find((d) =>
+            req.destPath!.toLowerCase().startsWith(d.path.toLowerCase().replace(/\\$/, "")),
+          ) ?? drives.find((d) => req.destPath!.toLowerCase().startsWith(d.path.toLowerCase()));
+        const destFree = destDrive?.freeBytes ?? (await statfsFree(req.destPath));
+        // Download/temp lives beside the destination unless stated otherwise.
+        const plan = planSpace({
+          downloadBytes: numOrNull(req.downloadBytes),
+          extractedBytes: numOrNull(req.extractedBytes),
+          copyBytes: typeof req.copyBytes === "number" && req.copyBytes > 0 ? req.copyBytes : 0,
+          destFreeBytes: destFree,
+          downloadDriveFreeBytes: destFree,
+        });
+        return ok(plan);
+      } catch (e) {
+        return fail(e, "io");
+      }
+    },
+  );
+
+  ipcMain.handle("hub:maintenanceReport", async () => {
+    try {
+      const installs = await deps.library.list();
+      const cat = await getCatalogue();
+      const report = await runMaintenance({ installs, catalogue: cat });
+      return ok(report);
+    } catch (e) {
+      return fail(e, "io");
+    }
+  });
+
+  ipcMain.handle("hub:startupHealth", async () => {
+    try {
+      const installs = await deps.library.list();
+      const warnings: string[] = [];
+      for (const i of installs) {
+        try {
+          await fs.access(i.path);
+        } catch {
+          warnings.push(`Installation folder missing (drive disconnected or moved): ${i.path}`);
+        }
+      }
+      if (installs.length === 0) {
+        warnings.push("No installations registered yet — try Scan My PC to find existing clients.");
+      }
+      return ok(warnings);
+    } catch (e) {
+      return fail(e, "io");
+    }
+  });
+
+  ipcMain.handle("hub:cleanupPreview", async () => {
+    try {
+      const candidates = await collectCleanupCandidates(deps.dataDir);
+      const installs = await deps.library.list();
+      const plan = buildCleanupPlan(candidates, {
+        // Game installations and their folders are always protected.
+        protectedPaths: [
+          ...installs.map((i) => i.path),
+          path.join(deps.dataDir),
+          ...(await deps.clients.listIncludingIgnored()).map((c) => c.path),
+        ],
+      });
+      return ok(plan);
+    } catch (e) {
+      return fail(e, "io");
+    }
+  });
+
+  ipcMain.handle("hub:runCleanup", async (_e, paths: unknown) => {
+    try {
+      if (!Array.isArray(paths)) throw new Error("Invalid cleanup request.");
+      const installs = await deps.library.list();
+      const protectedPaths = new Set([
+        ...installs.map((i) => i.path.toLowerCase()),
+        deps.dataDir.toLowerCase(),
+      ]);
+      let removed = 0;
+      let bytes = 0;
+      for (const p of paths.slice(0, 500)) {
+        if (typeof p !== "string") continue;
+        const resolved = path.resolve(p);
+        // Guard: only files inside RealmDeck's own data dir may be removed
+        // by cleanup (downloads cache, temp, logs) — never game folders.
+        if (!resolved.toLowerCase().startsWith(path.resolve(deps.dataDir).toLowerCase())) {
+          throw new Error(`Refusing to delete outside the app data folder: ${p}`);
+        }
+        if (protectedPaths.has(resolved.toLowerCase())) {
+          throw new Error(`Refusing to delete a protected path: ${p}`);
+        }
+        try {
+          const st = await fs.stat(resolved);
+          if (st.isFile()) {
+            bytes += st.size;
+            await fs.rm(resolved, { force: true });
+            removed += 1;
+          }
+        } catch {
+          /* already gone */
+        }
+      }
+      deps.logs.info(`Cleanup removed ${removed} file(s), ${bytes} bytes`);
+      return ok({ removed, bytes });
+    } catch (e) {
+      return fail(e, "invalid");
+    }
+  });
+}
+
+function numOrNull(v: unknown): number | null {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+}
+
+async function statfsFree(p: string): Promise<number> {
+  try {
+    const fsMod = await import("node:fs");
+    const s = fsMod.statfsSync(p);
+    return Number(s.bavail) * Number(s.bsize);
+  } catch {
+    return 0;
+  }
+}
+
+/** Inventory of cleanup candidates inside RealmDeck's data directory. */
+async function collectCleanupCandidates(dataDir: string): Promise<CleanupCandidate[]> {
+  const out: CleanupCandidate[] = [];
+  const now = Date.now();
+
+  const walkDir = async (dir: string, depth: number): Promise<void> => {
+    if (depth > 4) return;
+    let entries: import("node:fs").Dirent[];
+    try {
+      entries = await fs.readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        // Abandoned temp extraction folders (job ids with no live job).
+        if (/^extract-/.test(entry.name)) {
+          try {
+            const st = await fs.stat(full);
+            out.push({
+              path: full,
+              bytes: await dirSize(full),
+              kind: "abandoned-temp",
+              reason: "Temporary extraction folder",
+              lastUsedAt: st.mtimeMs,
+            });
+          } catch {
+            /* ignore */
+          }
+        }
+        await walkDir(full, depth + 1);
+      } else if (entry.isFile()) {
+        const lower = entry.name.toLowerCase();
+        let kind: CleanupCandidate["kind"] | null = null;
+        let reason = "";
+        if (lower.endsWith(".part")) {
+          kind = "failed-partial";
+          reason = "Incomplete download from an interrupted transfer";
+        } else if (lower.endsWith(".log")) {
+          kind = "expired-log";
+          reason = "Application log";
+        } else if (lower.endsWith(".old")) {
+          kind = "duplicate-archive";
+          reason = "Superseded file";
+        }
+        if (kind) {
+          try {
+            const st = await fs.stat(full);
+            out.push({ path: full, bytes: st.size, kind, reason, lastUsedAt: st.mtimeMs });
+          } catch {
+            /* ignore */
+          }
+        }
+      }
+    }
+  };
+
+  void now;
+  await walkDir(dataDir, 0);
+  return out;
+}
+
+async function dirSize(dir: string): Promise<number> {
+  let total = 0;
+  const walkD = async (d: string, depth: number): Promise<void> => {
+    if (depth > 3) return;
+    try {
+      const entries = await fs.readdir(d, { withFileTypes: true });
+      for (const e of entries) {
+        const full = path.join(d, e.name);
+        if (e.isDirectory()) await walkD(full, depth + 1);
+        else {
+          try {
+            total += (await fs.stat(full)).size;
+          } catch {
+            /* ignore */
+          }
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  };
+  await walkD(dir, 0);
+  return total;
 }
 
 /** Register the auto-refresh ticker; returns a disposer. */

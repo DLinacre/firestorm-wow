@@ -20,7 +20,12 @@ export type Screen =
   | "library"
   | "wizard"
   | "settings"
-  | "troubleshooting";
+  | "troubleshooting"
+  | "discover"
+  | "clients"
+  | "storage"
+  | "downloads"
+  | "maintenance";
 
 export interface NavParams {
   serverId?: string;
@@ -52,6 +57,7 @@ interface StoreValue {
   reloadSettings: () => Promise<void>;
   toggleCompare: (serverId: string) => void;
   clearCompare: () => void;
+  toggleFavourite: (serverId: string) => Promise<void>;
   toast: (text: string, kind?: Toast["kind"]) => void;
   serverById: (id: string) => Server | null;
 }
@@ -148,6 +154,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         await refreshStats(false);
         await reloadInstalls();
         await reloadSettings();
+        // Lightweight startup check: warn about registered folders that are
+        // gone (moved game, disconnected drive) without interrupting use.
+        try {
+          const res = await bridge.startupHealth();
+          if (res.ok && res.value && res.value.length > 0 && res.value.length <= 5) {
+            for (const warning of res.value) toast(warning, "info");
+          }
+        } catch {
+          /* never block startup on health checks */
+        }
       } else {
         setLoadError(catRes.error ?? "The server catalogue could not be loaded.");
         setReady(true);
@@ -202,6 +218,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [catalogue],
   );
 
+  const toggleFavourite = useCallback(
+    async (serverId: string) => {
+      setSettings((prev) => {
+        if (!prev) return prev;
+        const current = prev.favouriteServerIds ?? [];
+        const next = current.includes(serverId)
+          ? current.filter((x) => x !== serverId)
+          : [...current, serverId];
+        // Persist in the background; local state updates instantly.
+        void bridge.setSettings({ favouriteServerIds: next }).then((res) => {
+          if (!res.ok) toast(res.error ?? "Could not save favourites.", "error");
+        });
+        return { ...prev, favouriteServerIds: next };
+      });
+    },
+    [toast],
+  );
+
   const value = useMemo<StoreValue>(
     () => ({
       ready,
@@ -222,6 +256,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       reloadSettings,
       toggleCompare,
       clearCompare,
+      toggleFavourite,
       toast,
       serverById,
     }),
@@ -244,6 +279,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       reloadSettings,
       toggleCompare,
       clearCompare,
+      toggleFavourite,
       toast,
       serverById,
     ],

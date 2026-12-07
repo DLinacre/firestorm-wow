@@ -10,3 +10,8 @@ Thumbs.db
 .vite/
 tmp/
 screenshots-out/
+
+# Website (Astro) build output
+web/node_modules/
+web/dist/
+web/.astro/

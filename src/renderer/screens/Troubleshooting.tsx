@@ -30,7 +30,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "“This folder looks like a … client, but the server requires …”",
-    a: "The wizard detected a different client version than the server needs. Install the correct client (the server's page links to it), or pick the right folder. The Hub will not import a client that would only fail at the login screen.",
+    a: "The wizard detected a different client version than the server needs. Install the correct client (the server's page links to it), or pick the right folder. RealmDeck will not import a client that would only fail at the login screen.",
   },
   {
     q: "I get “Permission denied” choosing an install folder.",

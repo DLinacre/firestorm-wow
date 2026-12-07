@@ -7,9 +7,12 @@ import path from "node:path";
 import { CatalogueStore } from "./catalogueStore";
 import { registerIpc, startStatsTicker, type IpcDeps } from "./ipc";
 import { LibraryStore } from "./library";
+import { ClientStore } from "./clientStore";
+import { ScanService } from "./scanner";
 import { LogStore, SettingsStore } from "./stores";
 import { StatsService } from "../shared/stats/service";
-import type { DownloadProgress } from "../shared/types";
+import { listDrives } from "../shared/storage/drives";
+import type { DownloadProgress, ScanProgressEvent } from "../shared/types";
 import { runScreenshots } from "./screenshots";
 
 const isDev = !!process.env.VITE_DEV_SERVER_URL;
@@ -29,7 +32,7 @@ async function createWindow(deps: IpcDeps): Promise<BrowserWindow> {
     minHeight: 680,
     show: false,
     backgroundColor: "#0d0f14",
-    title: "WoW Private Server Hub",
+    title: "RealmDeck",
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
@@ -82,6 +85,13 @@ async function main(): Promise<void> {
     return;
   }
 
+  // Identity protection: the product was renamed from "WoW Private Server
+  // Hub" to "RealmDeck", but existing installs keep their library, settings
+  // and config backups under the legacy userData folder. Pin it explicitly
+  // so a productName change can never orphan user data.
+  const legacyUserData = path.join(app.getPath("appData"), "WoW Private Server Hub");
+  app.setPath("userData", legacyUserData);
+
   await app.whenReady();
 
   if (process.platform === "win32") {
@@ -96,6 +106,21 @@ async function main(): Promise<void> {
   const catalogue = new CatalogueStore({ bundledDir: bundledCatalogueDir(), dataDir });
   const library = new LibraryStore({ dataDir });
   const stats = new StatsService();
+  const clients = new ClientStore(dataDir);
+  const scanner = new ScanService({
+    getCatalogue: async () => (await catalogue.get()).catalogue,
+    getPreviousPaths: async () => {
+      const installs = await library.list();
+      const registered = await clients.listIncludingIgnored();
+      return [...installs.map((i) => i.path), ...registered.map((c) => c.path)];
+    },
+    platform: process.platform,
+    env: process.env,
+    listDriveRoots: async () => {
+      const drives = await listDrives();
+      return drives.map((d) => d.path);
+    },
+  });
 
   let windowRef: BrowserWindow | null = null;
 
@@ -114,7 +139,16 @@ async function main(): Promise<void> {
         windowRef.webContents.send("hub:progress", p);
       }
     },
+    clients,
+    scanner,
+    emitScanProgress: (e) => {
+      if (windowRef && !windowRef.isDestroyed()) {
+        windowRef.webContents.send("hub:scanProgress", e);
+      }
+    },
   };
+
+  scanner.on("progress", (e: ScanProgressEvent) => deps.emitScanProgress(e));
 
   registerIpc(deps);
   const stopTicker = startStatsTicker(deps, () => windowRef);
@@ -122,7 +156,7 @@ async function main(): Promise<void> {
   const win = await createWindow(deps);
   windowRef = win;
   win.show();
-  logs.info(`WoW Private Server Hub ${app.getVersion()} started (${isDev ? "dev" : "production"})`);
+  logs.info(`RealmDeck ${app.getVersion()} started (${isDev ? "dev" : "production"})`);
 
   // Background catalogue update check (validated before it is ever used).
   void catalogue

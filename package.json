@@ -1,8 +1,8 @@
 {
-  "name": "wow-private-server-hub",
-  "productName": "WoW Private Server Hub",
-  "version": "1.0.0",
-  "description": "Find, install, manage and switch between World of Warcraft private servers.",
+  "name": "realmdeck",
+  "productName": "RealmDeck",
+  "version": "2.0.0",
+  "description": "RealmDeck — Your World of Warcraft Realm Manager. Discover, install, manage and switch between private servers.",
   "author": "DLinacre",
   "license": "MIT",
   "private": true,
@@ -48,9 +48,11 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "pngjs": "^7.0.0",
     "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^8.4.1",
@@ -59,7 +61,7 @@
   },
   "build": {
     "appId": "com.dlinacre.wowprivatehub",
-    "productName": "WoW Private Server Hub",
+    "productName": "RealmDeck",
     "copyright": "Copyright © 2026 DLinacre",
     "directories": {
       "output": "release",
@@ -86,7 +88,8 @@
           ]
         }
       ],
-      "artifactName": "WoW-Private-Server-Hub-${version}-${os}-${arch}.${ext}"
+      "artifactName": "WoW-Private-Server-Hub-${version}-${os}-${arch}.${ext}",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": true,
@@ -94,7 +97,7 @@
       "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "WoW Private Server Hub",
+      "shortcutName": "RealmDeck",
       "artifactName": "WoW-Private-Server-Hub-Setup.${ext}",
       "deleteAppDataOnUninstall": false
     },
@@ -103,5 +106,8 @@
         "dir"
       ]
     }
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0"
   }
 }

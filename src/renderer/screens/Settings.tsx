@@ -150,6 +150,65 @@ export function Settings() {
         </section>
 
         <section className="panel">
+          <h3>Behaviour</h3>
+          <div className="row mt-1">
+            <label className="small muted" htmlFor="startup-scan">
+              Quick-scan known game folders at startup (optional)
+            </label>
+            <input
+              id="startup-scan"
+              type="checkbox"
+              key={`scan-${settings?.startupScan ?? false}`}
+              defaultChecked={settings?.startupScan ?? false}
+              onChange={(e) => void save({ startupScan: e.target.checked })}
+            />
+          </div>
+          <p className="faint small">
+            When enabled, RealmDeck checks the well-known install locations in the background and
+            warns you if a registered folder has gone missing. Full scans always stay manual.
+          </p>
+          <div className="row mt-1">
+            <label className="small muted" htmlFor="notify-level">
+              Notifications
+            </label>
+            <select
+              id="notify-level"
+              key={`notify-${settings?.notifyLevel ?? "all"}`}
+              className="select"
+              defaultValue={settings?.notifyLevel ?? "all"}
+              onChange={(e) =>
+                void save({ notifyLevel: e.target.value as "all" | "errors" | "off" })
+              }
+            >
+              <option value="all">All updates</option>
+              <option value="errors">Errors only</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div className="row mt-1">
+            <label className="small muted" htmlFor="retention">
+              Keep unused download archives for
+            </label>
+            <select
+              id="retention"
+              key={`retention-${settings?.archiveRetentionDays ?? 7}`}
+              className="select"
+              defaultValue={settings?.archiveRetentionDays ?? 7}
+              onChange={(e) => void save({ archiveRetentionDays: Number(e.target.value) })}
+            >
+              <option value={0}>Delete when unused</option>
+              <option value={7}>7 days</option>
+              <option value={30}>30 days</option>
+              <option value={90}>90 days</option>
+            </select>
+          </div>
+          <p className="faint small">
+            Archives referenced by an installation are never cleanup candidates, whatever this is
+            set to.
+          </p>
+        </section>
+
+        <section className="panel">
           <h3>Catalogue</h3>
           <p className="small muted">
             The server catalogue ships with the app and is only ever replaced by a newer, fully

@@ -7,7 +7,18 @@ import type { BrowserWindow } from "electron";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const VIEWS = ["dashboard", "server", "library", "compare", "settings", "troubleshooting"] as const;
+const VIEWS = [
+  "dashboard",
+  "server",
+  "library",
+  "compare",
+  "settings",
+  "troubleshooting",
+  "discover",
+  "clients",
+  "storage",
+  "maintenance",
+] as const;
 
 export async function runScreenshots(win: BrowserWindow): Promise<void> {
   const outDir = path.join(process.cwd(), "docs", "screenshots");

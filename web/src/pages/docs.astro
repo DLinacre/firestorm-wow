@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Documentation"
+  description="How to install RealmDeck, import existing games, switch servers, share clients, manage storage and troubleshoot."
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Documentation</h1>
+
+    <h2 id="install">Installing RealmDeck</h2>
+    <ol class="tight">
+      <li>
+        Download <code>WoW-Private-Server-Hub-Setup.exe</code> from the
+        <a href="https://github.com/DLinacre/firestorm-wow/releases/latest">latest release</a>.
+      </li>
+      <li>
+        Verify it: <code>Get-FileHash .\WoW-Private-Server-Hub-Setup.exe -Algorithm SHA256</code>
+        and compare with <code>SHA256SUMS.txt</code>.
+      </li>
+      <li>
+        Run the installer. SmartScreen may warn because the build is unsigned (signing costs
+        money this project doesn't have) — <strong>More info → Run anyway</strong> only if the
+        checksum matches and you downloaded from the link above.
+      </li>
+      <li>Open RealmDeck. The welcome screen offers a first-run tour.</li>
+    </ol>
+    <p>
+      Prefer no installer? Unzip <code>WoW-Private-Server-Hub-&lt;version&gt;-win-x64.zip</code>
+      anywhere and run the executable inside.
+    </p>
+
+    <h2 id="import">Importing existing games</h2>
+    <ol class="tight">
+      <li>Click <strong>Scan my PC</strong> in the sidebar.</li>
+      <li>
+        <strong>Quick scan</strong> checks well-known locations; use <strong>Deep scan</strong> or
+        <strong>Choose folder</strong> for specific drives.
+      </li>
+      <li>
+        Each result shows a detection tier (EXACT / LIKELY / POSSIBLE / …) with the evidence used
+        and how many servers can use that client.
+      </li>
+      <li>
+        Nothing is registered automatically — inspect the report, then click
+        <strong>Add to RealmDeck</strong>.
+      </li>
+    </ol>
+
+    <h2 id="switch">Switching servers</h2>
+    <p>
+      Each server profile owns its connection settings but can share the same physical client.
+      When you click Play on a profile, RealmDeck:
+    </p>
+    <ol class="tight">
+      <li>acquires the single-launch lock for that client (no two profiles write at once),</li>
+      <li>backs up the current configuration the first time,</li>
+      <li>applies that server's realmlist/portal setting,</li>
+      <li>launches the game and releases the lock when the process exits.</li>
+    </ol>
+    <p>
+      Your previous server's settings are never left behind, and
+      <strong>Restore original configuration</strong> puts back exactly what was there before you
+      started.
+    </p>
+
+    <h2 id="share">Sharing clients</h2>
+    <p>
+      Register a client in the <strong>Shared Game Library</strong>. Compatible profiles then
+      point at the same folder instead of copying it — RealmDeck shows the estimated saving. If a
+      server manages its own files (launcher-patched clients), RealmDeck creates an independent
+      copy instead and explains why.
+    </p>
+
+    <h2 id="storage">Storage management</h2>
+    <ul class="tight">
+      <li><strong>Storage</strong> lists every drive with real capacity and usage.</li>
+      <li>
+        The space calculator shows download size, extracted size, temp space, free space and
+        expected remaining space before anything starts — downloads and installs can live on
+        different drives.
+      </li>
+      <li>
+        <strong>Cleanup preview</strong> lists partial downloads, temp folders and old logs with
+        byte counts before you confirm. Game installs and shared clients can never be selected.
+      </li>
+    </ul>
+
+    <h2 id="trouble">Troubleshooting</h2>
+    <ul class="tight">
+      <li>
+        <strong>Maintenance</strong> runs structural checks (folder, executable, client version,
+        connection config, backups) and produces a copyable report.
+      </li>
+      <li>
+        A "Player count unavailable" badge means the official page didn't publish a count we can
+        parse — it is not an error and no number is invented.
+      </li>
+      <li>
+        Logs live in Help → Troubleshooting. They contain no passwords — RealmDeck never asks for
+        any.
+      </li>
+      <li>
+        Still stuck? Open an
+        <a href="https://github.com/DLinacre/firestorm-wow/issues">issue</a> with the report
+        attached.
+      </li>
+    </ul>
+
+    <div class="note">
+      Game files are never included with RealmDeck and are never uploaded anywhere. All scanning
+      and file management happens locally on your machine.
+    </div>
+  </section>
+</Base>
