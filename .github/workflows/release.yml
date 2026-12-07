@@ -48,6 +48,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Build exactly the tagged tree (on manual dispatch the tag comes
+          # from the input; on tag pushes github.ref is the tag itself).
+          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-node@v4
         with:
