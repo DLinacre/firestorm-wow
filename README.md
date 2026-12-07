@@ -88,9 +88,10 @@ the official page in your browser and lets you decide.
 
 |                                                  |                                                  |
 | ------------------------------------------------ | ------------------------------------------------ |
-| ![Dashboard](docs/screenshots/dashboard.png)     | ![Server details](docs/screenshots/server.png)   |
-| ![Installed games](docs/screenshots/library.png) | ![Compare](docs/screenshots/compare.png)         |
+| ![Dashboard](docs/screenshots/dashboard.png)     | ![Scan My PC](docs/screenshots/discover.png)     |
+| ![Installed games](docs/screenshots/library.png) | ![Shared library](docs/screenshots/clients.png)  |
 | ![Storage](docs/screenshots/storage.png)         | ![Maintenance](docs/screenshots/maintenance.png) |
+| ![Server details](docs/screenshots/server.png)   | ![Compare](docs/screenshots/compare.png)         |
 
 All screenshots are captured from the real application by CI
 ([`.github/workflows/screenshots.yml`](.github/workflows/screenshots.yml)) — no mock-ups,
