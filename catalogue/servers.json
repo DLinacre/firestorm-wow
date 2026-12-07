@@ -1,0 +1,1016 @@
+{
+  "schemaVersion": 1,
+  "catalogueVersion": "2026-12-07",
+  "remoteUrl": "https://raw.githubusercontent.com/DLinacre/firestorm-wow/main/catalogue/servers.json",
+  "servers": [
+    {
+      "id": "warmane",
+      "name": "Warmane",
+      "tagline": "The long-running giant of the WotLK scene",
+      "website": "https://www.warmane.com/",
+      "accent": "#57c7d8",
+      "description": "Warmane has been one of the biggest names in the private-server scene for over a decade. Four Wrath of the Lich King realms cover every style: a strict 1x blizzlike realm, a boosted flagship PvP realm, a progressive seasonal realm and an instant-80 arena realm. The project publishes live player counts on its homepage.",
+      "features": [
+        "Four WotLK realms: Icecrown, Lordaeron, Onyxia and Blackrock",
+        "Lordaeron runs authentic 1x rates with no cash shop",
+        "Onyxia replays Vanilla, TBC and WotLK progression in seasons",
+        "Live per-realm player counts on the official homepage",
+        "Official client download page with mirrors and a setup tutorial"
+      ],
+      "languages": ["en"],
+      "expansions": [
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Realms range from the strict 1x Lordaeron to the boosted Icecrown; all run original WotLK content and mechanics.",
+        "xpRate": "x1 (Lordaeron) to x7 (Icecrown, Onyxia); Blackrock is instant level 80",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Blackrock is an instant-80 arena-focused realm; Onyxia runs seasonal progression.",
+        "payToWin": "Warmane operates an official marketplace; third-party directories report gear/gold sales on some realms — check the marketplace yourself.",
+        "progression": "Icecrown fully open; Onyxia progressive by season"
+      },
+      "installSupport": "guided",
+      "clientDownloads": [
+        {
+          "label": "Official client download page",
+          "url": "https://www.warmane.com/download",
+          "kind": "guide"
+        }
+      ],
+      "setupGuideUrl": "https://www.warmane.com/download",
+      "connection": { "type": "realmlist", "value": "logon.warmane.com" },
+      "executableCandidates": ["Wow.exe"],
+      "stats": {
+        "adapter": "warmane-home",
+        "sourceUrl": "https://www.warmane.com/",
+        "label": "Warmane official homepage",
+        "basis": "official-reported",
+        "realmMap": {
+          "icecrown": "Icecrown",
+          "lordaeron": "Lordaeron",
+          "onyxia": "Onyxia",
+          "blackrock": "Blackrock"
+        }
+      },
+      "realms": [
+        {
+          "id": "icecrown",
+          "name": "Icecrown",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "x7 (adjustable down to x1)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Flagship high-population realm; login queues are common. Marketplace sells catch-up items."
+        },
+        {
+          "id": "lordaeron",
+          "name": "Lordaeron",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "x1",
+          "blizzlike": "blizzlike",
+          "released": true,
+          "note": "Warmane's slow, authentic 1x realm with no cash shop."
+        },
+        {
+          "id": "onyxia",
+          "name": "Onyxia",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvE",
+          "xpRate": "x7 (adjustable)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Seasonal realm that progressed Vanilla → TBC → WotLK; now in Wrath content phases."
+        },
+        {
+          "id": "blackrock",
+          "name": "Blackrock",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "Instant level 80",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Instant-80 arena and battleground focused realm."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "firestorm",
+      "name": "Firestorm",
+      "tagline": "Modern expansions, from Midnight back to legacy WotLK",
+      "website": "https://firestorm-servers.com/en/",
+      "accent": "#e0763a",
+      "description": "Firestorm is a multi-expansion network that mirrors recent retail content. Its flagship Silvermoon realm runs the Midnight expansion, with a seasonal Battle for Azeroth realm and legacy Legion, MoP and WotLK realms alongside it. Installation is handled by the official Firestorm launcher.",
+      "features": [
+        "Flagship Silvermoon realm runs Midnight (client 12.0.7)",
+        "BfA Reforged: fresh seasonal Battle for Azeroth at x2",
+        "Legacy Legion, Mists of Pandaria and WotLK realms still online",
+        "Live per-realm player counts on the official realms page",
+        "Official launcher installs and updates the game for you"
+      ],
+      "languages": ["en"],
+      "expansions": [
+        { "name": "Midnight", "fullName": "Midnight", "client": "12.0.7" },
+        { "name": "BfA", "fullName": "Battle for Azeroth", "client": "8.3.7" },
+        { "name": "Legion", "fullName": "Legion", "client": "7.3.5" },
+        { "name": "MoP", "fullName": "Mists of Pandaria", "client": "5.4.8" },
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        }
+      ],
+      "rules": { "pvp": false, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Realms mirror retail patch content and rates, but run on a custom server stack with a cash shop and some tuned systems.",
+        "xpRate": "x1 on Silvermoon (Midnight), x2 on BfA Reforged, x3–x5 on legacy realms",
+        "maxLevel": 90,
+        "customClasses": false,
+        "customContent": "Seasonal realms and quality-of-life changes; BfA Reforged removes Warforging/Titanforging.",
+        "payToWin": "Cash shop exists; third-party reviews report gear/gold sales — check the official shop yourself.",
+        "progression": "Silvermoon follows retail patches; BfA Reforged is seasonal"
+      },
+      "installSupport": "launcher",
+      "clientDownloads": [
+        {
+          "label": "Official Firestorm launcher",
+          "url": "https://firestorm-servers.com/en/welcome/play/download",
+          "kind": "launcher"
+        }
+      ],
+      "setupGuideUrl": "https://firestorm-servers.com/en/welcome/play",
+      "connection": {
+        "type": "launcher",
+        "note": "The Firestorm launcher manages game files and realm connections."
+      },
+      "executableCandidates": ["Wow.exe", "World of Warcraft.exe"],
+      "stats": {
+        "adapter": "firestorm-realms",
+        "sourceUrl": "https://firestorm-servers.com/en/welcome/realms",
+        "totalUrl": "https://firestorm-servers.com/en/",
+        "label": "Firestorm official realms page",
+        "basis": "official-reported",
+        "realmMap": {
+          "silvermoon": "Silvermoon",
+          "bfa-reforged": "BFA Reforged",
+          "sylvanas": "Sylvanas",
+          "garrosh": "Garrosh",
+          "legacy-icecrown": "Icecrown"
+        }
+      },
+      "realms": [
+        {
+          "id": "silvermoon",
+          "name": "Silvermoon",
+          "expansion": "Midnight",
+          "client": "12.0.7",
+          "type": "PvE",
+          "xpRate": "x1",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Flagship realm; Season 1 began 7 December 2026. Level cap 90."
+        },
+        {
+          "id": "bfa-reforged",
+          "name": "BFA Reforged",
+          "expansion": "BfA",
+          "client": "8.3.7",
+          "type": "PvE",
+          "xpRate": "x2",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Fresh seasonal Battle for Azeroth realm launched 29 August 2026."
+        },
+        {
+          "id": "sylvanas",
+          "name": "Sylvanas",
+          "expansion": "Legion",
+          "client": "7.3.5",
+          "type": "PvE",
+          "xpRate": "x3",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Legacy archive realm."
+        },
+        {
+          "id": "garrosh",
+          "name": "Garrosh",
+          "expansion": "MoP",
+          "client": "5.4.8",
+          "type": "PvE",
+          "xpRate": "x5",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Legacy archive realm."
+        },
+        {
+          "id": "legacy-icecrown",
+          "name": "Icecrown",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvE",
+          "xpRate": "x5",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Legacy WotLK archive realm."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "whitemane",
+      "name": "Whitemane",
+      "tagline": "Polished Wrath, Cataclysm Classic and legacy realms",
+      "website": "https://whitemane.gg/en",
+      "accent": "#8ea7ff",
+      "description": "Whitemane is a community-driven network with a rebuilt Wrath realm (Frostmourne), the world's first private Cataclysm Classic realm (Gilneas), a long-running legacy Cataclysm realm (Maelstrom), a MoP beta (Stormstout) and a TBC realm announced as coming soon. One launcher covers every realm on Windows, Linux, macOS and Steam Deck.",
+      "features": [
+        "Frostmourne: 'Wrath Rebuffed' with reworked Heroic raids and Personal Loot",
+        "Gilneas: fresh Cataclysm Classic (4.4.2) with dynamic XP rates",
+        "Maelstrom: permanent legacy Cataclysm realm, fully progressed",
+        "Cross-faction play and account-wide collections",
+        "Official launcher for Windows, Linux, macOS and Steam Deck"
+      ],
+      "languages": ["en"],
+      "expansions": [
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        },
+        { "name": "Cata Classic", "fullName": "Cataclysm Classic", "client": "4.4.2" },
+        { "name": "Cata", "fullName": "Cataclysm", "client": "4.3.4" },
+        { "name": "MoP", "fullName": "Mists of Pandaria", "client": "5.4.8" },
+        { "name": "TBC", "fullName": "The Burning Crusade", "client": "2.4.3" }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Realms keep original raid content and class design but add remastered systems, boosted/dynamic rates and quality-of-life features.",
+        "xpRate": "x5 on Frostmourne; dynamic ~x2.3–x6 on Gilneas; boosted on Maelstrom",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Reworked Heroic raid modes, Personal Loot, account-wide Collections, Domination legacy raids, Path of War instant-PvP characters.",
+        "payToWin": "Store and Whitemane+ subscription exist; the network states it does not sell power but offers entry-level catch-up gear — check the store yourself.",
+        "progression": "Frostmourne at Ulduar (December 2026); Gilneas at Firelands; Maelstrom fully open"
+      },
+      "installSupport": "launcher",
+      "clientDownloads": [
+        {
+          "label": "Official Whitemane launcher",
+          "url": "https://whitemane.gg/en/play",
+          "kind": "launcher"
+        }
+      ],
+      "setupGuideUrl": "https://whitemane.gg/en/play",
+      "connection": {
+        "type": "launcher",
+        "note": "The Whitemane launcher installs, updates and connects the game."
+      },
+      "executableCandidates": ["Wow.exe", "World of Warcraft.exe"],
+      "stats": {
+        "adapter": "whitemane-home",
+        "sourceUrl": "https://whitemane.gg/en",
+        "label": "Whitemane official homepage",
+        "basis": "official-reported",
+        "realmMap": {
+          "frostmourne": "Frostmourne",
+          "gilneas": "Gilneas",
+          "maelstrom": "Maelstrom",
+          "stormstout": "Stormstout",
+          "sunwell": "Sunwell"
+        }
+      },
+      "realms": [
+        {
+          "id": "frostmourne",
+          "name": "Frostmourne",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvE",
+          "xpRate": "x5 (dynamic adjustments)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "'Wrath Rebuffed' remaster; Ulduar opened 2 December 2026."
+        },
+        {
+          "id": "gilneas",
+          "name": "Gilneas",
+          "expansion": "Cata Classic",
+          "client": "4.4.2",
+          "type": "PvE",
+          "xpRate": "Dynamic ~x2.3–x6",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Fresh Cataclysm Classic realm launched 6 June 2026; Firelands open."
+        },
+        {
+          "id": "maelstrom",
+          "name": "Maelstrom",
+          "expansion": "Cata",
+          "client": "4.3.4",
+          "type": "PvP",
+          "xpRate": "Boosted (permanent XP buff)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Permanent legacy Cataclysm realm, fully progressed."
+        },
+        {
+          "id": "stormstout",
+          "name": "Stormstout",
+          "expansion": "MoP",
+          "client": "5.4.8",
+          "type": null,
+          "xpRate": "Not published",
+          "blizzlike": "unknown",
+          "released": false,
+          "note": "Mists of Pandaria beta; official launch announced for 19 December 2026."
+        },
+        {
+          "id": "sunwell",
+          "name": "Sunwell",
+          "expansion": "TBC",
+          "client": "2.4.3",
+          "type": null,
+          "xpRate": "Not published",
+          "blizzlike": "unknown",
+          "released": false,
+          "note": "The Burning Crusade realm listed as coming soon; no date published."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "sirus",
+      "name": "Sirus WoW",
+      "tagline": "The largest Russian-language WotLK network",
+      "website": "https://sirus.su/",
+      "accent": "#c04a4a",
+      "description": "Sirus is a long-running WotLK 3.3.5a+ network with three live realms at x1, x3 and x5. It builds on the original Wrath experience with custom playable races, HD models, retuned TBC raids at level 80 and a strong competitive PvP scene (SoloQ, ladders, prize pools). An official status API reports live realm availability.",
+      "features": [
+        "Three live realms: Soulseeker x1, Neverest x3 and Sirus x5",
+        "Custom playable races and HD character models on top of WotLK",
+        "SoloQ arena, leaderboards and arena replays",
+        "Official launcher and client from the project's own site",
+        "Official public status API for live realm availability"
+      ],
+      "languages": ["ru", "en"],
+      "expansions": [
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King (custom 3.3.5a+)",
+          "client": "3.3.5a+",
+          "build": 12340
+        }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "custom",
+        "rationale": "Adds custom races, HD models, retuned TBC raids at 80, a battle pass and custom PvP zones on a WotLK base.",
+        "xpRate": "x1 (Soulseeker), x3 (Neverest), x5 (Sirus)",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Custom races, TBC raids retuned for level 80, custom battlegrounds, battle pass, optional modern interface.",
+        "payToWin": "Battle pass and cash shop exist — review the official shop before spending.",
+        "progression": "Neverest phased to Icecrown Citadel (September 2026); other realms fully open"
+      },
+      "installSupport": "launcher",
+      "clientDownloads": [
+        {
+          "label": "Official Sirus launcher & client",
+          "url": "https://sirus.su/",
+          "kind": "launcher"
+        }
+      ],
+      "setupGuideUrl": "https://sirus.su/",
+      "connection": {
+        "type": "launcher",
+        "note": "Sirus distributes its own patched 3.3.5a+ client through its launcher; use the official launcher."
+      },
+      "executableCandidates": ["Wow.exe"],
+      "stats": {
+        "adapter": "sirus-realms-api",
+        "sourceUrl": "https://sirus.su/api/realms",
+        "label": "Sirus official status API",
+        "basis": "official-reported",
+        "realmMap": {
+          "soulseeker": "Soulseeker",
+          "neverest": "Neverest",
+          "sirus": "Sirus"
+        }
+      },
+      "realms": [
+        {
+          "id": "soulseeker",
+          "name": "Soulseeker",
+          "expansion": "WotLK",
+          "client": "3.3.5a+",
+          "type": "PvP",
+          "xpRate": "x1",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Slow classic pace; live since October 2023."
+        },
+        {
+          "id": "neverest",
+          "name": "Neverest",
+          "expansion": "WotLK",
+          "client": "3.3.5a+",
+          "type": "PvP",
+          "xpRate": "x3",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Most populated Sirus realm; phased content reached ICC in September 2026."
+        },
+        {
+          "id": "sirus",
+          "name": "Sirus",
+          "expansion": "WotLK",
+          "client": "3.3.5a+",
+          "type": "PvP",
+          "xpRate": "x5",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "The original Sirus realm, live since April 2022."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "wowcircle",
+      "name": "WoW Circle",
+      "tagline": "Thirteen realms from TBC to Dragonflight",
+      "website": "https://wowcircle.net/en/",
+      "accent": "#4aa3c7",
+      "description": "WoW Circle is one of the largest multi-expansion networks still running, with realms covering every client from TBC 2.4.3 to Dragonflight 10.2.7. Rates run from blizzlike x1 to x100 fun realms, and the project publishes a live statistics page with per-realm online counts.",
+      "features": [
+        "Realms for TBC, WotLK, Cataclysm, MoP, Legion, BfA, Shadowlands and Dragonflight",
+        "Blizzlike x1 WotLK realm alongside high-rate and hardcore realms",
+        "Official live statistics page with per-realm counts",
+        "Fresh 'expansion progress' realms opening through 2026–2027",
+        "Central European hosting for low ping"
+      ],
+      "languages": ["ru", "en"],
+      "expansions": [
+        { "name": "TBC", "fullName": "The Burning Crusade", "client": "2.4.3" },
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        },
+        { "name": "Cata", "fullName": "Cataclysm", "client": "4.3.4" },
+        { "name": "MoP", "fullName": "Mists of Pandaria", "client": "5.4.8" },
+        { "name": "Legion", "fullName": "Legion", "client": "7.3.5" },
+        { "name": "BfA", "fullName": "Battle for Azeroth", "client": "8.3.7" },
+        { "name": "SL", "fullName": "Shadowlands", "client": "9.2.7" },
+        { "name": "DF", "fullName": "Dragonflight", "client": "10.2.7" }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "The network hosts a genuinely blizzlike x1 WotLK realm next to high-rate and fun realms, with no custom stat items on the blizzlike realms.",
+        "xpRate": "x1 to x100 depending on realm",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Hardcore single-life mode on the x4 WotLK realm; high-rate fun realms.",
+        "payToWin": "Directories report no gear/gold sales; a control-panel shop sells services — check it yourself.",
+        "progression": "WotLK realms fully open; fresh expansion-progress realms open in stages"
+      },
+      "installSupport": "guided",
+      "clientDownloads": [
+        {
+          "label": "Official connection guide",
+          "url": "https://wowcircle.com/en/start.html",
+          "kind": "guide"
+        }
+      ],
+      "setupGuideUrl": "https://wowcircle.com/en/start.html",
+      "connection": {
+        "type": "realmlist",
+        "value": "logon.circle-servers.com",
+        "note": "Official guide: WotLK and Cataclysm realms use logon.circle-servers.com. Other expansions use the project's prepared clients — follow the official guide."
+      },
+      "executableCandidates": [
+        "Wow.exe",
+        "WoW Circle.exe",
+        "WoW Circle 7.3.5 - 64.exe",
+        "WoW Circle 7.3.5 - 32.exe"
+      ],
+      "stats": {
+        "adapter": "wowcircle-stat",
+        "sourceUrl": "https://wowcircle.net/en/stat.html",
+        "label": "WoW Circle official statistics page",
+        "basis": "official-reported",
+        "realmMap": {
+          "tbc-x2": "TBC 2.4.3 x2",
+          "wotlk-x1": "3.3.5a x1",
+          "wotlk-x100": "3.3.5a x100",
+          "wotlk-fun": "3.3.5a Fun",
+          "wotlk-hc-x4": "3.3.5a x4 Hardcore",
+          "cata-x100": "4.3.4 x100",
+          "cata-fun": "4.3.4 Fun",
+          "mop-x100": "PandaWoW x100",
+          "legion-x4": "7.3.5 x4",
+          "legion-x5": "7.3.5 x5",
+          "bfa-x7": "8.3.7 x7",
+          "bfa-x5": "8.3.7 x5",
+          "sl-x5": "9.2.7 x5",
+          "df-x2": "10.2.7 x2"
+        }
+      },
+      "realms": [
+        {
+          "id": "wotlk-x1",
+          "name": "WotLK x1",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "x1",
+          "blizzlike": "blizzlike",
+          "released": true
+        },
+        {
+          "id": "wotlk-x100",
+          "name": "WotLK x100",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "x100",
+          "blizzlike": "custom",
+          "released": true
+        },
+        {
+          "id": "wotlk-fun",
+          "name": "WotLK Fun",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "Fun (high rate)",
+          "blizzlike": "custom",
+          "released": true
+        },
+        {
+          "id": "wotlk-hc-x4",
+          "name": "WotLK x4 Hardcore",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "x4",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Optional single-life 'No right to fail' mode."
+        },
+        {
+          "id": "tbc-x2",
+          "name": "TBC x2",
+          "expansion": "TBC",
+          "client": "2.4.3",
+          "type": "PvP",
+          "xpRate": "x2",
+          "blizzlike": "mostly-blizzlike",
+          "released": true
+        },
+        {
+          "id": "cata-x100",
+          "name": "Cataclysm x100",
+          "expansion": "Cata",
+          "client": "4.3.4",
+          "type": "PvP",
+          "xpRate": "x100",
+          "blizzlike": "custom",
+          "released": true
+        },
+        {
+          "id": "cata-fun",
+          "name": "Cataclysm Fun",
+          "expansion": "Cata",
+          "client": "4.3.4",
+          "type": "PvP",
+          "xpRate": "Fun (high rate)",
+          "blizzlike": "custom",
+          "released": true
+        },
+        {
+          "id": "mop-x100",
+          "name": "MoP x100",
+          "expansion": "MoP",
+          "client": "5.4.8",
+          "type": "PvP",
+          "xpRate": "x100",
+          "blizzlike": "custom",
+          "released": true,
+          "connection": {
+            "type": "guide",
+            "note": "MoP connection follows the project's official guide."
+          }
+        },
+        {
+          "id": "legion-x4",
+          "name": "Legion x4",
+          "expansion": "Legion",
+          "client": "7.3.5",
+          "type": "PvP",
+          "xpRate": "x4",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "connection": {
+            "type": "guide",
+            "note": "Uses the project's prepared 7.3.5 client and its own executable — see the official guide."
+          }
+        },
+        {
+          "id": "legion-x5",
+          "name": "Legion x5 (fresh)",
+          "expansion": "Legion",
+          "client": "7.3.5",
+          "type": "PvP",
+          "xpRate": "x5",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Fresh Legion realm opened 17 October 2026.",
+          "connection": {
+            "type": "guide",
+            "note": "Uses the project's prepared 7.3.5 client — see the official guide."
+          }
+        },
+        {
+          "id": "bfa-x7",
+          "name": "BfA x7 (fresh)",
+          "expansion": "BfA",
+          "client": "8.3.7",
+          "type": "PvP",
+          "xpRate": "x7",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Fresh Battle for Azeroth realm opened 5 December 2026.",
+          "connection": {
+            "type": "guide",
+            "note": "Uses the project's prepared 8.3.7 client — see the official guide."
+          }
+        },
+        {
+          "id": "bfa-x5",
+          "name": "BfA x5",
+          "expansion": "BfA",
+          "client": "8.3.7",
+          "type": "PvP",
+          "xpRate": "x5",
+          "blizzlike": "custom",
+          "released": true,
+          "connection": {
+            "type": "guide",
+            "note": "Uses the project's prepared 8.3.7 client — see the official guide."
+          }
+        },
+        {
+          "id": "sl-x5",
+          "name": "Shadowlands x5",
+          "expansion": "SL",
+          "client": "9.2.7",
+          "type": "PvP",
+          "xpRate": "x5",
+          "blizzlike": "custom",
+          "released": true,
+          "connection": {
+            "type": "guide",
+            "note": "Shadowlands connection follows the project's official guide."
+          }
+        },
+        {
+          "id": "df-x2",
+          "name": "Dragonflight x2",
+          "expansion": "DF",
+          "client": "10.2.7",
+          "type": "PvP",
+          "xpRate": "x2",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Opened 21 March 2026.",
+          "connection": {
+            "type": "guide",
+            "note": "Dragonflight connection follows the project's official guide."
+          }
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "chromiecraft",
+      "name": "ChromieCraft",
+      "tagline": "Open-source, non-profit progressive WotLK",
+      "website": "https://chromiecraft.com/en/",
+      "accent": "#7fd18b",
+      "description": "ChromieCraft is the official realm of the AzerothCore project itself: a non-profit, fully open-source progressive WotLK server with no pay-to-win store and no character wipes. It advances through Vanilla, TBC and Wrath in phases and offers a clean 3.3.5a client download directly from its own site — the easiest server to install automatically.",
+      "features": [
+        "Run by the AzerothCore team; every fix goes upstream to the open-source core",
+        "No pay-to-win store — donations only, reinvested",
+        "Progressive phases with no character wipes; Ulduar open since September 2026",
+        "Official direct client download (zip) + torrent mirrors",
+        "Live player count on the official server-status page"
+      ],
+      "languages": ["en"],
+      "expansions": [
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Original WotLK content and progression with x2 default rates (player-settable to x1), cross-faction play and resized vanilla raids.",
+        "xpRate": "x2 default (adjustable to x1 by the player)",
+        "dropRate": "Standard rates",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Resized Vanilla raids, cross-faction groups, optional Hardcore/Ironman/Bloodthirsty challenge modes.",
+        "payToWin": "None — the project is non-profit with no gear/gold sales (official policy).",
+        "progression": "Progressive: Northrend Phase 3 (Ulduar) open since 9 September 2026"
+      },
+      "installSupport": "automated",
+      "clientDownloads": [
+        {
+          "label": "Direct 3.3.5a client download (zip, official)",
+          "url": "https://btground.dedyn.io/chmi/ChromieCraft_3.3.5a.zip",
+          "kind": "direct",
+          "format": "zip"
+        },
+        {
+          "label": "Official downloads page (torrent & mirrors)",
+          "url": "https://chromiecraft.com/en/downloads/",
+          "kind": "guide"
+        }
+      ],
+      "setupGuideUrl": "https://chromiecraft.com/en/downloads/",
+      "connection": { "type": "realmlist", "value": "logon.chromiecraft.com" },
+      "executableCandidates": ["Wow.exe"],
+      "stats": {
+        "adapter": "chromie-status",
+        "sourceUrl": "https://chromiecraft.com/en/server-status/",
+        "label": "ChromieCraft official server status",
+        "basis": "official-reported",
+        "realmMap": { "main": "ChromieCraft" }
+      },
+      "realms": [
+        {
+          "id": "main",
+          "name": "ChromieCraft",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvE",
+          "xpRate": "x2 (adjustable to x1)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "Single progressive realm; cross-faction play from day one."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "ultimowow",
+      "name": "UltimoWoW",
+      "tagline": "The home of Spanish-speaking Wrath players",
+      "website": "https://ultimowow.com/es/",
+      "accent": "#d8b64a",
+      "description": "UltimoWoW is the largest Spanish-language WotLK community, running the Bennu realm since 2018 with boosted rates, solo-queue arena, cross-faction battlegrounds, seasonal events and its own launcher. The official site publishes a live realm/login status table.",
+      "features": [
+        "Bennu realm running WotLK 3.3.5a since 2018",
+        "Solo-queue arena and cross-faction battlegrounds",
+        "Seasonal events and a Recruit-a-Friend system",
+        "Official UltimoWoW launcher for easy setup",
+        "Live realm and login status on the official homepage"
+      ],
+      "languages": ["es"],
+      "expansions": [
+        {
+          "name": "WotLK",
+          "fullName": "Wrath of the Lich King",
+          "client": "3.3.5a",
+          "build": 12340
+        }
+      ],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Original WotLK content with boosted rates, seasonal events and a reward-point system.",
+        "xpRate": "2x–5x (as reported by server directories; confirm on the official site)",
+        "maxLevel": 80,
+        "customClasses": false,
+        "customContent": "Seasonal events, solo-queue arena, D-Points reward system.",
+        "payToWin": "D-Points reward system and shop options exist — review the official site before spending.",
+        "progression": "All Wrath content open"
+      },
+      "installSupport": "guided",
+      "clientDownloads": [
+        {
+          "label": "Official UltimoWoW launcher",
+          "url": "https://foro.ultimowow.com/files/file/1259-lanzador-ultimowow/",
+          "kind": "launcher"
+        },
+        {
+          "label": "Official connection guide",
+          "url": "https://ultimowow.com/es/",
+          "kind": "guide"
+        }
+      ],
+      "setupGuideUrl": "https://ultimowow.com/es/",
+      "connection": { "type": "realmlist", "value": "logon.ultimowow.com" },
+      "executableCandidates": ["Wow.exe"],
+      "stats": {
+        "adapter": "ultimowow-status",
+        "sourceUrl": "https://ultimowow.com/es/",
+        "label": "UltimoWoW official homepage status",
+        "basis": "official-reported",
+        "realmMap": { "bennu": "Bennu" }
+      },
+      "realms": [
+        {
+          "id": "bennu",
+          "name": "Bennu",
+          "expansion": "WotLK",
+          "client": "3.3.5a",
+          "type": "PvP",
+          "xpRate": "2x–5x (reported)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "The single main realm; live since 2018. The site publishes status but not player counts."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri WoW",
+      "tagline": "Evermoon — the reference Legion realm",
+      "website": "https://tauriwow.com/",
+      "accent": "#9b6fd0",
+      "description": "Tauri is one of the oldest networks in the scene (running since 2006). Its international realm Evermoon now runs Legion 7.3.5 at x2 with cross-realm battlegrounds, dungeon and raid finder shared with the Hungarian realms. Tauri publishes an official live server-status endpoint with per-realm counts.",
+      "features": [
+        "Evermoon: English-language international realm at x2",
+        "Legion content live since July 2026; Season 1 with Emerald Nightmare",
+        "Cross-realm battlegrounds, dungeon finder and X-Auction House",
+        "Official Tauri Launcher installs and patches the client",
+        "Official live status endpoint with per-realm player counts"
+      ],
+      "languages": ["en", "hu"],
+      "expansions": [{ "name": "Legion", "fullName": "Legion", "client": "7.3.5" }],
+      "rules": { "pvp": true, "pve": true, "rp": false },
+      "blizzlike": {
+        "classification": "mostly-blizzlike",
+        "rationale": "Authentic Legion content released in order at x2 rates, with convenience-only VIP features.",
+        "xpRate": "x2 (adjustable with .xprate)",
+        "maxLevel": 110,
+        "customClasses": false,
+        "customContent": "Cross-realm systems shared with Tauri (HU); VIP conveniences (bags, instant flights).",
+        "payToWin": "Shop sells cosmetics, level boosts and services; no direct gear sales (per official shop description).",
+        "progression": "Progressive: Broken Isles live, Legion Season 1 running"
+      },
+      "installSupport": "launcher",
+      "clientDownloads": [
+        { "label": "Tauri Launcher (official)", "url": "https://tauriwow.com/", "kind": "launcher" }
+      ],
+      "setupGuideUrl": "https://tauriwow.com/",
+      "connection": {
+        "type": "config-portal",
+        "value": "hu2.logon.tauriwow.com",
+        "note": "Legion clients read the login host from WTF\\Config.wtf (`SET portal`). Confirm the current address on Tauri's official guide before connecting — gateways change."
+      },
+      "executableCandidates": ["Wow.exe"],
+      "stats": {
+        "adapter": "tauri-status",
+        "sourceUrl": "https://tauriwow.com/files/serverstatus.php",
+        "label": "Tauri official status endpoint",
+        "basis": "official-reported",
+        "realmMap": { "evermoon": "Evermoon" }
+      },
+      "realms": [
+        {
+          "id": "evermoon",
+          "name": "Evermoon",
+          "expansion": "Legion",
+          "client": "7.3.5",
+          "type": "PvE",
+          "xpRate": "x2 (adjustable)",
+          "blizzlike": "mostly-blizzlike",
+          "released": true,
+          "note": "International English realm connected to Tauri's Hungarian realms."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "epsilon",
+      "name": "Epsilon WoW",
+      "tagline": "The roleplay and creative-sandbox pioneer",
+      "website": "https://epsilonwow.net/",
+      "accent": "#5ec4a8",
+      "description": "Epsilon is a Battle for Azeroth roleplay server built around player-driven phasing: build your own instanced worlds with in-game tools, custom items and cosmetic spells. It is an English-language creative sandbox with instant endgame — very different from a progression realm.",
+      "features": [
+        "Pioneer of player-built phasing technology",
+        "All class, faction and item restrictions removed for creative freedom",
+        "Instant max level with gear provided",
+        "Custom building tools: tiles, terrain, water planes",
+        "Primarily an English-language roleplay community"
+      ],
+      "languages": ["en"],
+      "expansions": [{ "name": "BfA", "fullName": "Battle for Azeroth", "client": "8.3.7" }],
+      "rules": { "pvp": false, "pve": true, "rp": true },
+      "blizzlike": {
+        "classification": "custom",
+        "rationale": "A creative sandbox: instant endgame, removed restrictions, custom items and player-built phases.",
+        "xpRate": "Instant max level",
+        "maxLevel": 120,
+        "customClasses": false,
+        "customContent": "Player-built phases, custom items and cosmetic spells, custom interface streaming.",
+        "payToWin": "Not documented.",
+        "progression": "All content unlocked"
+      },
+      "installSupport": "guided",
+      "clientDownloads": [
+        {
+          "label": "Official website & getting-started",
+          "url": "https://epsilonwow.net/",
+          "kind": "guide"
+        }
+      ],
+      "setupGuideUrl": "https://epsilonwow.net/",
+      "connection": { "type": "realmlist", "value": "play.epsilonwow.net" },
+      "executableCandidates": ["Wow.exe", "World of Warcraft.exe"],
+      "realms": [
+        {
+          "id": "main",
+          "name": "Epsilon",
+          "expansion": "BfA",
+          "client": "8.3.7",
+          "type": "RP",
+          "xpRate": "Instant",
+          "blizzlike": "custom",
+          "released": true,
+          "note": "Single roleplay sandbox realm. No public live statistics — check the official site."
+        }
+      ],
+      "verifiedOn": "2026-12-07",
+      "status": "active"
+    }
+  ],
+  "closedServers": [
+    {
+      "id": "turtle-wow",
+      "name": "Turtle WoW",
+      "accent": "#6fae5f",
+      "description": "The largest Classic+ private server, running for almost eight years with custom zones, races and raids.",
+      "closedOn": "2026-05-14",
+      "closureNote": "Shut down after Blizzard won a copyright case and the parties reached a settlement. The final day of play was 14 May 2026.",
+      "closureArticle": "https://www.wowhead.com/classic/news/its-official-turtlewow-is-over-381280",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "stormforge",
+      "name": "Stormforge",
+      "accent": "#c77f4a",
+      "description": "A partnership of the Atlantiss and Tauri teams running TBC (Netherwing), WotLK+ (Frostmourne) and Mists of Pandaria realms.",
+      "closedOn": "2026-05-14",
+      "closureNote": "Agreed to cease all World of Warcraft operations following a cease-and-desist from a legal entity representing Blizzard. All realms went offline on 14 May 2026.",
+      "closureArticle": "https://massivelyop.com/2026/04/21/world-of-warcraft-rogue-server-stormforge-is-also-closing-down-following-a-blizzard-cd/",
+      "verifiedOn": "2026-12-07"
+    },
+    {
+      "id": "project-ascension",
+      "name": "Project Ascension",
+      "accent": "#b06fd0",
+      "description": "The largest classless WoW project, offering free-pick and Conquest of Azeroth realms on a 3.3.5a base.",
+      "closedOn": "2026-09-05",
+      "closureNote": "All emulated WoW realms shut down on 5 September 2026 as part of a mutual agreement with Blizzard. The website and launcher now serve an unrelated new project.",
+      "closureArticle": "https://www.pcgamesn.com/world-of-warcraft/project-ascension-shut-down",
+      "verifiedOn": "2026-12-07"
+    }
+  ]
+}
