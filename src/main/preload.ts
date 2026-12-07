@@ -35,6 +35,26 @@ const bridge: HubBridge = {
   getSettings: () => invoke("hub:getSettings"),
   setSettings: (patch: Record<string, unknown>) => invoke("hub:setSettings", patch),
   getLogs: () => invoke("hub:getLogs"),
+  /* RealmDeck v2 */
+  listDrives: () => invoke("hub:listDrives"),
+  startScan: (req) => invoke("hub:startScan", req),
+  cancelScan: (scanId: string) => invoke("hub:cancelScan", scanId),
+  onScanProgress: (cb) => {
+    const handler = (_e: Electron.IpcRendererEvent, ev: Parameters<typeof cb>[0]) => cb(ev);
+    ipcRenderer.on("hub:scanProgress", handler);
+    return () => ipcRenderer.off("hub:scanProgress", handler);
+  },
+  detectReport: (folder: string, requiredClient?: string) =>
+    invoke("hub:detectReport", folder, requiredClient),
+  registerClient: (folder: string) => invoke("hub:registerClient", folder),
+  listClients: () => invoke("hub:listClients"),
+  ignoreClient: (id: string, ignored: boolean) => invoke("hub:ignoreClient", id, ignored),
+  removeClient: (id: string) => invoke("hub:removeClient", id),
+  planSpace: (req) => invoke("hub:planSpace", req),
+  maintenanceReport: () => invoke("hub:maintenanceReport"),
+  startupHealth: () => invoke("hub:startupHealth"),
+  cleanupPreview: () => invoke("hub:cleanupPreview"),
+  runCleanup: (paths: string[]) => invoke("hub:runCleanup", paths),
   onDownloadProgress: (cb: (p: DownloadProgress) => void) => {
     const handler = (_e: Electron.IpcRendererEvent, p: DownloadProgress) => cb(p);
     ipcRenderer.on("hub:progress", handler);

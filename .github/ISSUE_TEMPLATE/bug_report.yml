@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in RealmDeck misbehaved — tell us exactly what happened.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste game-account passwords or personal
+        files** — RealmDeck never asks for passwords, and neither should you here.
+  - type: input
+    id: version
+    attributes:
+      label: RealmDeck version
+      description: Help → About, or the release tag (e.g. v2.0.0).
+      placeholder: v2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Exact steps, expected behaviour, actual behaviour, error text.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Help → Troubleshooting → copy the report (it contains no passwords).
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I downloaded RealmDeck only from this repository's Releases page.
+        - label: I verified the SHA-256 against SHA256SUMS.txt (if I downloaded the installer).
+        - label: This is not a request for game files or passwords.

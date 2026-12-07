@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+
+const EXE =
+  "https://github.com/DLinacre/firestorm-wow/releases/latest/download/WoW-Private-Server-Hub-Setup.exe";
+const SUMS =
+  "https://github.com/DLinacre/firestorm-wow/releases/latest/download/SHA256SUMS.txt";
+---
+<Base
+  title="Download"
+  description="Download RealmDeck for Windows 10/11 x64 — installer, portable ZIP and SHA-256 checksums from GitHub Releases."
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Download RealmDeck</h1>
+    <p>
+      Windows 10 or 11 (64-bit). Everything is hosted on this project's own GitHub Releases
+      page — the app only ever talks to the official websites listed in its server catalogue.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Installer (recommended)</h3>
+        <p>
+          <code>WoW-Private-Server-Hub-Setup.exe</code> — one-click install with Start menu and
+          desktop shortcuts.
+        </p>
+        <p style="margin-top: 14px;"><a class="btn" href={EXE}>⬇ Download installer</a></p>
+      </div>
+      <div class="card">
+        <h3>Portable</h3>
+        <p>
+          <code>WoW-Private-Server-Hub-&lt;version&gt;-win-x64.zip</code> — unzip and run, nothing
+          installed. Available on the
+          <a href="https://github.com/DLinacre/firestorm-wow/releases/latest">releases page</a>.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Verify integrity</h3>
+        <p>
+          <a href={SUMS}>SHA256SUMS.txt</a> lists the SHA-256 of every asset.
+        </p>
+        <pre>Get-FileHash .\WoW-Private-Server-Hub-Setup.exe `
+  -Algorithm SHA256</pre>
+      </div>
+    </div>
+
+    <h2>Before you run it</h2>
+    <ul class="tight">
+      <li>
+        <strong>SmartScreen warning?</strong> The build is unsigned (certificates cost money).
+        Check the checksum, read the release workflow in the repository, then
+        <em>More info → Run anyway</em> if you trust the source.
+      </li>
+      <li>
+        <strong>Antivirus flags the app or a linked launcher?</strong> Private-server software is
+        rarely signed. RealmDeck never executes launchers for you — it opens the official page
+        and lets you decide.
+      </li>
+      <li>
+        <strong>Game files are not included.</strong> You need your own client (the wizard links
+        to official sources) or an existing installation found by Scan My PC.
+      </li>
+    </ul>
+
+    <div class="note">
+      Prefer building from source? <code>git clone</code> the repository, run
+      <code>npm ci &amp;&amp; npm run dist:win</code> — or inspect
+      <code>.github/workflows/release.yml</code> to see exactly how the published binaries are
+      produced.
+    </div>
+  </section>
+</Base>

@@ -207,6 +207,10 @@ export interface InstallEntry {
   configBackups: ConfigBackup[];
   /** Whether connection config was applied successfully at install time. */
   configured: boolean;
+  /** True when this profile reuses a registered shared client folder. */
+  sharedClientId?: string;
+  /** Marked as a favourite on the dashboard. */
+  favourite?: boolean;
 }
 
 export interface DiskSpace {
@@ -262,6 +266,16 @@ export interface SettingsValues {
   showClosedServers: boolean;
   catalogueUpdateCheckedAt?: number | null;
   lastOpenedScreen?: string | null;
+  /** Optional lightweight startup scan of known game folders. */
+  startupScan?: boolean;
+  /** Favourite server ids (dashboard quick access). */
+  favouriteServerIds?: string[];
+  /** Installations hidden from "recently played" suggestions. */
+  hiddenInstallIds?: string[];
+  /** Notification level: all = everything, errors = problems only, off = none. */
+  notifyLevel?: "all" | "errors" | "off";
+  /** Retention for unused download archives (days). */
+  archiveRetentionDays?: number;
 }
 
 export type BridgeErrorCode =
@@ -282,6 +296,55 @@ export interface BridgeResult<T> {
   error?: string;
   /** Official URL the user should open to continue manually. */
   helpUrl?: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* RealmDeck v2: discovery, storage, maintenance                       */
+/* ------------------------------------------------------------------ */
+
+export type { DriveInfo, SpacePlan } from "./storage/space";
+export type { CleanupPlan, CleanupPlanItem, CleanupKind } from "./storage/cleanup";
+export type { ClientRecord } from "./clients/rules";
+export type { DetectionReport, DetectionStatus, CompatibleServer } from "./scan/report";
+export type { ClientFingerprint } from "./scan/fingerprint";
+import type { SpacePlan as _SpacePlan } from "./storage/space";
+import type { CleanupPlan as _CleanupPlan } from "./storage/cleanup";
+import type { ClientRecord as _ClientRecord } from "./clients/rules";
+import type { DetectionReport as _DetectionReport } from "./scan/report";
+
+export interface ScanProgressEvent {
+  scanId: string;
+  phase: "listing" | "walking" | "fingerprinting" | "done" | "cancelled" | "error";
+  currentPath: string;
+  dirsVisited: number;
+  found: _DetectionReport[];
+  error?: string;
+}
+
+export interface ScanRequest {
+  /** Explicit roots (user-selected folders/drives). Empty → quick scan. */
+  roots?: string[];
+  /** "quick" = known locations only; "deep" = recurse further. */
+  mode: "quick" | "deep";
+}
+
+export interface MaintenanceIssue {
+  installId: string;
+  serverName: string;
+  severity: "healthy" | "attention" | "repair" | "manual" | "unsupported";
+  messages: string[];
+  helpUrl?: string;
+}
+
+export interface MaintenanceReport {
+  generatedAt: number;
+  issues: MaintenanceIssue[];
+  /** Counts by severity for the summary chips. */
+  summary: Record<MaintenanceIssue["severity"], number>;
+}
+
+export interface CleanupRequest {
+  paths: string[];
 }
 
 /** API surface exposed to the renderer (Electron preload or dev fallback). */
@@ -328,6 +391,27 @@ export interface HubBridge {
   getSettings(): Promise<BridgeResult<SettingsValues>>;
   setSettings(patch: Partial<SettingsValues>): Promise<BridgeResult<SettingsValues>>;
   getLogs(): Promise<BridgeResult<LogLine[]>>;
+  /* RealmDeck v2 */
+  listDrives(): Promise<BridgeResult<import("./storage/space").DriveInfo[]>>;
+  startScan(req: ScanRequest): Promise<BridgeResult<{ scanId: string }>>;
+  cancelScan(scanId: string): Promise<BridgeResult<null>>;
+  onScanProgress(cb: (e: ScanProgressEvent) => void): () => void;
+  detectReport(folder: string, requiredClient?: string): Promise<BridgeResult<_DetectionReport>>;
+  registerClient(folder: string): Promise<BridgeResult<_ClientRecord>>;
+  listClients(): Promise<BridgeResult<_ClientRecord[]>>;
+  ignoreClient(id: string, ignored: boolean): Promise<BridgeResult<null>>;
+  removeClient(id: string): Promise<BridgeResult<null>>;
+  planSpace(req: {
+    downloadBytes: number | null;
+    extractedBytes: number | null;
+    destPath: string;
+    copyBytes?: number;
+  }): Promise<BridgeResult<_SpacePlan>>;
+  maintenanceReport(): Promise<BridgeResult<MaintenanceReport>>;
+  /** Lightweight startup check: warnings for missing folders etc. */
+  startupHealth(): Promise<BridgeResult<string[]>>;
+  cleanupPreview(): Promise<BridgeResult<_CleanupPlan>>;
+  runCleanup(paths: string[]): Promise<BridgeResult<{ removed: number; bytes: number }>>;
   onDownloadProgress(cb: (p: DownloadProgress) => void): () => void;
   /** Subscribe to background stats updates pushed by the main process. */
   onStats(cb: (stats: Record<string, ServerStats>) => void): () => void;

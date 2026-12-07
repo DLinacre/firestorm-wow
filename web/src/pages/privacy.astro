@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Privacy & security"
+  description="No telemetry, no passwords, local file management — how RealmDeck handles your data and how downloads are verified."
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Privacy & security</h1>
+    <p>RealmDeck's privacy stance is simple: <strong>your data never leaves your PC.</strong></p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>No telemetry</h3>
+        <p>
+          No analytics, no crash reporters, no usage tracking, no advertising identifiers. The app
+          does not phone home.
+        </p>
+      </div>
+      <div class="card">
+        <h3>No passwords</h3>
+        <p>
+          RealmDeck never asks for game accounts, Battle.net credentials or server passwords —
+          and it cannot store what it never sees.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Local file management</h3>
+        <p>
+          Scans, your install library, config backups and storage data live in your local app
+          data folder. Folder inventories are never uploaded.
+        </p>
+      </div>
+      <div class="card">
+        <h3>No game-file redistribution</h3>
+        <p>
+          Game files are never uploaded to GitHub, Vercel or any other service. Sharing between
+          server profiles happens locally on your disk.
+        </p>
+      </div>
+    </div>
+
+    <h2>How downloads are verified</h2>
+    <ul class="tight">
+      <li>HTTPS only, with hostname and redirect validation.</li>
+      <li>Only URLs listed in the validated server catalogue may be downloaded.</li>
+      <li>
+        SHA-256 checked whenever the publisher publishes a checksum. When none exists, a local
+        hash is calculated and clearly labelled as locally calculated — never presented as an
+        official verification.
+      </li>
+      <li>Archives are extracted with zip-slip and symlink protections.</li>
+      <li>Downloads can be cancelled and resumed; nothing runs automatically after download.</li>
+    </ul>
+
+    <h2>Application security</h2>
+    <ul class="tight">
+      <li>Sandboxed renderer with context isolation; all IPC is typed and validated.</li>
+      <li>Path validation on every filesystem operation; safe deletion guards.</li>
+      <li>Atomic metadata writes; configuration backups before every change.</li>
+      <li>No administrator escalation — RealmDeck runs with your standard user rights.</li>
+      <li>The PC scanner never executes files it discovers.</li>
+    </ul>
+
+    <div class="note">
+      Found a security issue? Please report it privately via
+      <a href="https://github.com/DLinacre/firestorm-wow/security/advisories/new"
+        >GitHub security advisories</a
+      > — see SECURITY.md in the repository.
+    </div>
+  </section>
+</Base>

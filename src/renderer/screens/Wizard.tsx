@@ -577,7 +577,7 @@ export function Wizard() {
             {automated && directDownload ? (
               <>
                 <p className="muted small">
-                  This project publishes a direct client archive. The Hub downloads it over HTTPS,
+                  This project publishes a direct client archive. RealmDeck downloads it over HTTPS,
                   verifies it when a checksum is published, and extracts it with path-traversal
                   protection.
                 </p>

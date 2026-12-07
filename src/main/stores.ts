@@ -9,6 +9,16 @@ export interface HubSettings {
   showClosedServers: boolean;
   catalogueUpdateCheckedAt: number | null;
   lastOpenedScreen: string | null;
+  /** Optional lightweight startup scan of known game folders. */
+  startupScan?: boolean;
+  /** Favourite server ids. */
+  favouriteServerIds?: string[];
+  /** Installations hidden from suggestions. */
+  hiddenInstallIds?: string[];
+  /** Notification frequency. */
+  notifyLevel?: "all" | "errors" | "off";
+  /** Retention for unused download archives (days). */
+  archiveRetentionDays?: number;
 }
 
 const DEFAULTS: HubSettings = {

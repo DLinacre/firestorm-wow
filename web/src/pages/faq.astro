@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+
+const faqs = [
+  {
+    q: "Does this include the game?",
+    a: "No. RealmDeck never downloads, bundles or redistributes World of Warcraft game files. It helps you obtain clients from official or server-published sources and manages what is already on your PC.",
+  },
+  {
+    q: "Do I need an existing WoW installation?",
+    a: "No — the install wizard takes you to the official client download for the server you pick. If you already have a compatible client, Scan My PC will find it and offer to reuse it.",
+  },
+  {
+    q: "How do I switch servers?",
+    a: "Add a second server profile (sharing the same client if it's compatible) and click Play on it. RealmDeck applies that server's connection settings under a lock; your other profiles and backups stay untouched.",
+  },
+  {
+    q: "Can it use an existing client?",
+    a: "Yes. Scan your PC, register the client in the Shared Game Library, and compatible servers can share those files without copying them.",
+  },
+  {
+    q: "How much disk space do I need?",
+    a: "The app itself is under 300 MB. Each game client is typically 15–25 GB. The Storage screen shows exact numbers for your drives — and the space calculator tells you what will be left after installing.",
+  },
+  {
+    q: "Are my original game files safe?",
+    a: "Yes. Official/Battle.net installs can be registered as protected originals and are never modified without explicit confirmation. Every configuration change is backed up first, and Restore Original Configuration puts everything back.",
+  },
+  {
+    q: "Is RealmDeck free?",
+    a: "Yes — MIT licensed, built on a £0 budget with free and open-source tooling. No paid services, no subscriptions, no ads, no telemetry.",
+  },
+  {
+    q: "Why does SmartScreen warn me?",
+    a: "The build is unsigned because code-signing certificates cost money. Verify the SHA-256 against SHA256SUMS.txt, inspect the release workflow in the repository, then choose More info → Run anyway if you trust the source.",
+  },
+];
+---
+<Base
+  title="FAQ"
+  description="Does RealmDeck include the game? Do I need an existing installation? How do switching and shared clients work? Is it free?"
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Frequently asked questions</h1>
+    <div class="grid" style="grid-template-columns: 1fr;">
+      {
+        faqs.map((f) => (
+          <div class="card">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p>
+      More questions? Open an
+      <a href="https://github.com/DLinacre/firestorm-wow/issues">issue on GitHub</a>.
+    </p>
+  </section>
+</Base>

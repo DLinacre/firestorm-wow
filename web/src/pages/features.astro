@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+
+const groups = [
+  {
+    title: "Automatic game discovery",
+    body: [
+      "Quick scan of known install locations, deep scan, selected drives and folders — always cancellable, never admin.",
+      "Client fingerprinting: executable digest, build info, data layout and locale inventory — never folder-name guessing.",
+      "Detection tiers: EXACT MATCH, LIKELY MATCH, POSSIBLE MATCH, INCOMPATIBLE, UNKNOWN VERSION, INCOMPLETE INSTALLATION — with the evidence shown.",
+      "Junctions, symlinks and reparse points are never followed, so scans cannot loop.",
+    ],
+  },
+  {
+    title: "Shared client library",
+    body: [
+      "One physical client serves several compatible server profiles — no unnecessary full copies.",
+      "Each profile keeps its own realm, connection settings and configuration backups.",
+      "Transactional profile switching: backup → apply → verify, with rollback on failure.",
+      "Single-launch lock with stale-pid detection prevents two profiles reconfiguring the same files at once.",
+      "Official/Battle.net installs can be registered as protected originals and are never modified silently.",
+    ],
+  },
+  {
+    title: "Storage manager",
+    body: [
+      "Every drive with letter, label, file system, total/used/free and a visual usage bar.",
+      "Space calculator before downloads: archive, extracted, temp, copy, free space and expected remaining — with separate download/destination drive accounting.",
+      "Cleanup preview lists every candidate file and byte before you confirm; game installs and shared clients are structurally protected.",
+    ],
+  },
+  {
+    title: "Live server information",
+    body: [
+      "Populations with value, source, fetch time and official/independent classification.",
+      "Auto-refresh plus a manual refresh button; per-server clickable source links.",
+      "Honest failure states: “Player count unavailable” and “Live statistics temporarily unavailable”.",
+      "Closed projects are listed as closed — never as operational.",
+    ],
+  },
+  {
+    title: "Smart downloads",
+    body: [
+      "Resumable HTTPS transfers from catalogue-allowlisted URLs only, with cancel and retry.",
+      "SHA-256 verification when the publisher publishes a checksum; otherwise a clearly labelled local hash.",
+      "Speed, ETA and phase progress; zip-slip and symlink-safe extraction.",
+    ],
+  },
+  {
+    title: "Repair & maintenance",
+    body: [
+      "Structural checks: folder, executable, Data directory, client version vs server, connection config, backups.",
+      "Honest statuses — Healthy, Needs attention, Repair recommended, Manual action required, Unsupported.",
+      "Copyable maintenance report for troubleshooting. Structural checks only: RealmDeck never claims more than it checked.",
+    ],
+  },
+];
+---
+<Base
+  title="Features"
+  description="Game discovery, shared clients, storage intelligence, live server data, smart downloads and maintenance — everything RealmDeck does."
+>
+  <section class="wrap" style="padding-top: 56px;">
+    <h1>Features</h1>
+    <p>
+      RealmDeck is a Windows desktop launcher built around three ideas: find what you already
+      have, never duplicate what you don't need, and always tell the truth about the data on
+      screen.
+    </p>
+
+    <div class="grid">
+      {
+        groups.map((g) => (
+          <div class="card">
+            <h3>{g.title}</h3>
+            <ul class="tight">
+              {g.body.map((li) => (
+                <li>{li}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="note">
+      Everything above runs locally. RealmDeck sends no telemetry, asks for no passwords and
+      never uploads your folder inventories or game files.
+    </div>
+
+    <p style="margin-top: 28px;">
+      <a class="btn" href="https://github.com/DLinacre/firestorm-wow/releases/latest/download/WoW-Private-Server-Hub-Setup.exe"
+        >⬇ Download RealmDeck</a
+      >
+    </p>
+  </section>
+</Base>

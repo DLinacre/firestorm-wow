@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+
+const RELEASE_EXE =
+  "https://github.com/DLinacre/firestorm-wow/releases/latest/download/WoW-Private-Server-Hub-Setup.exe";
+const features = [
+  {
+    title: "Scan my PC",
+    body: "Find existing WoW clients automatically with fingerprint-based detection and honest confidence tiers — nothing is ever registered without your confirmation.",
+  },
+  {
+    title: "Shared game library",
+    body: "One verified client, many server profiles. Switch realms without duplicating 20 GB of game files, with transactional config changes and a single-launch lock.",
+  },
+  {
+    title: "Storage manager",
+    body: "Real drive info, a space calculator before every download, and a cleanup preview that shows exactly which files would be removed — installs are never touched.",
+  },
+  {
+    title: "Live server data",
+    body: "Populations fetched from official pages with source, timestamp and official/independent labels. When a count can't be fetched, we say so — never guess.",
+  },
+  {
+    title: "Guided installs",
+    body: "Server → realm → folder → client → configure → play. Official download links, SHA-256 verification and config backups at every step.",
+  },
+  {
+    title: "Private by design",
+    body: "No telemetry, no passwords, no accounts. Scans and game files stay on your PC — the app never uploads anything.",
+  },
+];
+---
+<Base
+  title="Your World of Warcraft Realm Manager"
+  description="RealmDeck — discover, install, manage and switch between World of Warcraft private servers from one beautifully designed application."
+>
+  <section class="hero">
+    <div class="wrap">
+      <span class="chip gold">Free · open source · Windows 10/11</span>
+      <h1>RealmDeck</h1>
+      <p class="sub">
+        Discover, install, manage and switch between World of Warcraft private servers from one
+        beautifully designed application. Your game files stay on your PC, always under your
+        control.
+      </p>
+      <div class="cta">
+        <a class="btn" href={RELEASE_EXE}>⬇ Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/DLinacre/firestorm-wow">View on GitHub</a>
+      </div>
+      <p style="margin-top:14px; font-size:0.85rem;">
+        <a href="https://github.com/DLinacre/firestorm-wow/releases/latest/download/SHA256SUMS.txt"
+          >SHA256SUMS.txt</a
+        > · installer + portable ZIP · MIT licensed
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>One app instead of ten browser tabs</h2>
+    <p>
+      RealmDeck replaces scattered forum posts, half-remembered realmlists and duplicate game
+      copies with a single launcher that respects your files and tells you the truth about server
+      populations.
+    </p>
+
+    <div class="grid">
+      {
+        features.map((f) => (
+          <div class="card">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2>See it in action</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      <img class="shot" src="/shots/dashboard.png" alt="RealmDeck dashboard with live server populations" loading="lazy" />
+      <img class="shot" src="/shots/library.png" alt="RealmDeck installed games library" loading="lazy" />
+      <img class="shot" src="/shots/compare.png" alt="RealmDeck server comparison" loading="lazy" />
+      <img class="shot" src="/shots/server.png" alt="RealmDeck server details" loading="lazy" />
+    </div>
+
+    <div class="note">
+      Screenshots are captured from the real application by CI — no mock-ups, no invented player
+      counts. Game files are <strong>not</strong> included with RealmDeck; it manages what is
+      already on your PC and links to official sources for the rest.
+    </div>
+
+    <div class="cta" style="margin: 34px 0 10px;">
+      <a class="btn" href={RELEASE_EXE}>⬇ Get RealmDeck {""}</a>
+      <a class="btn ghost" href="/docs">Read the documentation</a>
+    </div>
+  </section>
+</Base>

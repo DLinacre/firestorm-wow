@@ -10,6 +10,7 @@ import {
   rulesSummary,
 } from "../lib/serverView";
 import { blizzlikeLabel, formatCount, timeAgo } from "../lib/format";
+import { Star } from "lucide-react";
 import { Emblem } from "./Emblem";
 
 export function StatusPill({ server, stats }: { server: Server; stats?: ServerStats }) {
@@ -31,11 +32,12 @@ export function StatusPill({ server, stats }: { server: Server; stats?: ServerSt
 }
 
 export function ServerCard({ server }: { server: Server }) {
-  const { stats, navigate, compare, toggleCompare, toast } = useStore();
+  const { stats, navigate, compare, toggleCompare, toast, settings, toggleFavourite } = useStore();
   const serverStats = stats[server.id];
   const pop = populationText(server, serverStats);
   const install = installLabel(server);
   const inCompare = compare.includes(server.id);
+  const isFav = settings?.favouriteServerIds?.includes(server.id) ?? false;
 
   const openSource = async () => {
     if (!serverStats?.source.url) return;
@@ -51,6 +53,19 @@ export function ServerCard({ server }: { server: Server }) {
           <h3>{server.name}</h3>
           <div className="tagline">{server.tagline}</div>
         </div>
+        <button
+          className="btn btn-ghost btn-sm"
+          aria-label={isFav ? "Remove from favourites" : "Add to favourites"}
+          aria-pressed={isFav}
+          title={isFav ? "Remove from favourites" : "Add to favourites"}
+          onClick={() => void toggleFavourite(server.id)}
+        >
+          <Star
+            size={16}
+            fill={isFav ? "currentColor" : "none"}
+            color={isFav ? "#d8a94b" : undefined}
+          />
+        </button>
       </div>
 
       <div className="row" style={{ justifyContent: "space-between" }}>
