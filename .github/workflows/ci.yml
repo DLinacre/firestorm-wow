@@ -66,7 +66,7 @@ jobs:
       - name: Package (NSIS + portable ZIP)
         shell: pwsh
         run: |
-          npx electron-builder --win nsis zip --x64 2>&1 | Tee-Object -FilePath package.log
+          npx electron-builder --win nsis zip --x64 --publish never 2>&1 | Tee-Object -FilePath package.log
           if ($LASTEXITCODE -ne 0) {
             $tail = (Get-Content package.log -Tail 30) -join " | "
             Write-Host "::error title=electron-builder failed::$tail"

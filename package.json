@@ -28,7 +28,7 @@
     "build": "npm run typecheck && npm run build:renderer && npm run build:main",
     "start": "electron .",
     "screenshots": "electron . --screenshots",
-    "dist:win": "npm run build && electron-builder --win nsis zip --x64",
+    "dist:win": "npm run build && electron-builder --win nsis zip --x64 --publish never",
     "release": "npm run test && npm run dist:win"
   },
   "devDependencies": {
