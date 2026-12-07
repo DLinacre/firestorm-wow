@@ -62,7 +62,13 @@ jobs:
         continue-on-error: true
 
       - name: Package NSIS installer + portable ZIP
-        run: npx electron-builder --win nsis zip --x64
+        shell: pwsh
+        run: |
+          npx electron-builder --win nsis zip --x64 2>&1 | Tee-Object -FilePath package.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content package.log -Tail 25 | ForEach-Object { Write-Host "::error::$_" }
+            exit 1
+          }
 
       - name: Generate SHA-256 checksums
         shell: pwsh
