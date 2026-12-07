@@ -100,24 +100,41 @@ jobs:
         run: |
           $tag = "${{ inputs.tag || github.ref_name }}"
           $notes = @"
-          ## WoW Private Server Hub $tag
+          # RealmDeck $tag
 
-          ### Downloads
-          - **WoW-Private-Server-Hub-Setup.exe** — one-click installer (recommended)
+          Your World of Warcraft Realm Manager — discover, install, manage and switch between
+          private servers from one application.
+
+          ## Downloads
+          - **WoW-Private-Server-Hub-Setup.exe** — one-click Windows installer (recommended)
           - **WoW-Private-Server-Hub-$($tag.Substring(1))-win-x64.zip** — portable version, no install needed
           - **SHA256SUMS.txt** — verify your download
 
-          ### Verifying your download
+          The installer keeps its established file name, and the app id
+          (com.dlinacre.wowprivatehub) and user-data folder are unchanged, so upgrading from
+          1.x keeps your library, settings, configuration backups and installations.
+
+          ## What's new in 2.0
+          - Scan My PC: quick, drive, folder and deep scans with fingerprint-based detection
+            (EXACT / LIKELY / POSSIBLE / INCOMPATIBLE / UNKNOWN / INCOMPLETE) and no auto-registration
+          - Shared game library: one physical client, many server profiles, single-launch lock,
+            protected original Battle.net installs
+          - Storage manager: real drive data, space calculator, cleanup previews
+          - Maintenance centre: honest structural checks and a copyable report
+          - New Discover, Shared library, Storage, Downloads and Maintenance screens, grouped
+            navigation, favourites and "playable with my files"
+          - Public website: https://github.com/DLinacre/firestorm-wow (web/)
+
+          ## Verifying your download
           PowerShell: ``Get-FileHash .\WoW-Private-Server-Hub-Setup.exe -Algorithm SHA256``
           Compare the result with the matching line in SHA256SUMS.txt.
 
-          ### About Windows SmartScreen
-          This app is open-source but not code-signed (signing certificates are not free).
-          SmartScreen therefore warns that the file is "unrecognized" when you run the
-          installer — that is expected for most open-source releases. You can inspect the
-          build workflow in ``.github/workflows/release.yml``, confirm the checksum above,
-          and choose "More info → Run anyway" only if you trust the source. The app itself
-          never asks for passwords, never bundles game files, and sends no telemetry.
+          ## About Windows SmartScreen
+          This app is open-source but not code-signed (signing certificates are not free), so
+          SmartScreen warns that the file is "unrecognized". Inspect the build workflow in
+          ``.github/workflows/release.yml``, confirm the checksum above, and choose
+          "More info -> Run anyway" only if you trust the source. RealmDeck sends no telemetry,
+          never asks for passwords and never bundles game files.
 
           Built from https://github.com/DLinacre/firestorm-wow
           "@
@@ -126,5 +143,5 @@ jobs:
             "release/WoW-Private-Server-Hub-$($tag.Substring(1))-win-x64.zip" `
             "release/SHA256SUMS.txt" `
             (Get-ChildItem docs/screenshots -Filter *.png | ForEach-Object FullName) `
-            --title "WoW Private Server Hub $tag" `
+            --title "RealmDeck $tag" `
             --notes $notes
