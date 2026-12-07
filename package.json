@@ -1,0 +1,107 @@
+{
+  "name": "wow-private-server-hub",
+  "productName": "WoW Private Server Hub",
+  "version": "1.0.0",
+  "description": "Find, install, manage and switch between World of Warcraft private servers.",
+  "author": "DLinacre",
+  "license": "MIT",
+  "private": true,
+  "main": "out/main/index.js",
+  "homepage": "https://github.com/DLinacre/firestorm-wow",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DLinacre/firestorm-wow.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:renderer": "vite build",
+    "build:main": "node scripts/build-main.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:main",
+    "start": "electron .",
+    "screenshots": "electron . --screenshots",
+    "dist:win": "npm run build && electron-builder --win nsis zip --x64",
+    "release": "npm run test && npm run dist:win"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "yauzl": "^3.4.0"
+  },
+  "build": {
+    "appId": "com.dlinacre.wowprivatehub",
+    "productName": "WoW Private Server Hub",
+    "copyright": "Copyright © 2026 DLinacre",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "catalogue/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WoW-Private-Server-Hub-${version}-${os}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WoW Private Server Hub",
+      "artifactName": "WoW-Private-Server-Hub-Setup.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}
